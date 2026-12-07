@@ -29,7 +29,7 @@ Target set before training: **AUC at or above 0.85**. Both trained models clear 
 
 ![Confusion matrix](accuracy_confusion_matrix.png)
 
-A miss means someone struggling goes unnoticed, which is the failure ProSense exists to prevent. That is why the product treats the score as a prompt for a conversation, and a manager always decides.
+A miss means someone struggling goes unnoticed, which is the failure ProSense AI exists to prevent. That is why the product treats the score as a prompt for a conversation, and a manager always decides.
 
 ## 3. The data-leak fix: accuracy before and after
 
@@ -62,5 +62,5 @@ The training table blends four public datasets whose at-risk rates are very diff
 ## 5. What this does and does not show
 
 - **Shows:** the method works end to end on this dataset, with a leak found and fixed, cross-validation that barely moves, and two simple baselines to beat.
-- **Does not show:** that ProSense works on a real team. The label here is a rule applied to survey-style columns, not a verified human outcome, and the data is synthetic or public.
+- **Does not show:** that ProSense AI works on a real team. The label here is a rule applied to survey-style columns, not a verified human outcome, and the data is synthetic or public.
 - **Next step:** a pilot on real, consented data, scored against real outcomes.

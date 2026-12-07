@@ -8,7 +8,7 @@
 | VIF selection, 5-fold CV, baselines | Built ML tooling | Built | 38 candidates cut to 6 features · CV 0.897 ± 0.005 |
 | PSI and KS drift check | Built ML tooling | Built (synthetic) | PSI 0.016 today · 0.175 under stress test |
 | 420-phrase NLP engine | Rule-based or scripted (built) | Built | Weighted phrase lexicon, 7 pillars, not trained |
-| Ask ProSense assistant | Rule-based or scripted (built) | Built | Keyword rules in the browser, no LLM calls |
+| Ask ProSense AI assistant | Rule-based or scripted (built) | Built | Keyword rules in the browser, no LLM calls |
 | 90-day simulation | Rule-based or scripted (built) | Built (illustrative) | Scripted curve, PsySafe 44 to 63 |
 | BERT Fear Index | Designed or simulated | Designed | Not trained, bias audit pending |
 | Delivery model (ARIMA + LSTM) | Designed or simulated | Simulated | Scenario values only |

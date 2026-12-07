@@ -73,4 +73,4 @@ The same pooling effect makes `one_on_one_frequency` and `manager_tenure_yrs` lo
 
 ## 6. Why synthetic data at all
 
-Real workplace signals about named people are personal data, and burnout is health-related. A capstone demo should not touch that. Synthetic and public data lets the method be built, measured and shown safely. The price is that nothing here proves ProSense works on a real organisation, which is what a consented pilot would test.
+Real workplace signals about named people are personal data, and burnout is health-related. A capstone demo should not touch that. Synthetic and public data lets the method be built, measured and shown safely. The price is that nothing here proves ProSense AI works on a real organisation, which is what a consented pilot would test.
