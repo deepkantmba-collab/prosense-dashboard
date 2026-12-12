@@ -47,6 +47,7 @@ Every change to the public dashboard is a git commit, and each release has a tag
 | v2.22 | 2026-11-19 | Indigo and all themes: one menu at a time (account menu, ⚙ menu, notifications and Settings close each other, including from the keyboard); Risk Timeline re-drawn with a balanced viewBox and W1 to W6 labels; Wellbeing Signal badge moved to the bottom of the Team Member Info panel; value labels and axis labels (week 1 to week 7, unit) on the Slack Messages, Stand-up Contributions and PR Review Depth sparklines; Settings sections are accordions, all collapsed on open, one open at a time; the Versions shortcut opens its section; linked presentation rebuilt (22 slides) for v2.22 |
 | v2.23 | 2026-12-12 | The ⚙ in the top bar opens Settings directly (no drop-down); new Quick settings at the top (Full Screen, Focus, Customize, Showcase) above All settings; product name no longer shows a doubled AI; Home card label This month; recommended-intervention card named Ask ProSense AI; Method section switch in Settings |
 | v2.24 | 2026-12-13 | Left-menu Capstone Deck link opens the PowerPoint file (AIPL Capstone Final v5, animations work); the PDF copy stays on the site |
+| v2.25 | 2026-12-13 | Left menu: Synthetic demo data downloads the 5,000-row synthetic training data (CSV); View Presentation link removed; training data described as 5,000 x 29 (v2) in page, deck, presentation and docs |
 
 ## Rolling back
 

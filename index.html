@@ -539,9 +539,8 @@ body.pf-focus #pf-focus-bar{display:flex;}
   </div>
   <div class="sb-footer">
     <div>🟢 Live · 6 members tracked</div>
-    <div style="margin-top:3px">Synthetic demo data</div>
-    <div style="margin-top:6px"><a href="presentation.html" target="_blank" rel="noopener" style="color:var(--cyan,#22d3ee);text-decoration:none;font-weight:600">View Presentation →</a></div>
-    <div style="margin-top:4px"><a href="https://github.com/deepkantmba-collab/prosense-dashboard/tree/main/docs/ml-breakdown" target="_blank" rel="noopener" style="color:var(--cyan,#22d3ee);text-decoration:none;font-weight:600">Accuracy &amp; Data Docs →</a></div>
+    <div style="margin-top:3px"><a href="data/ProSense_Training_Data_5000_v2.csv" download title="Download the synthetic training data (5,000 rows, CSV)" style="color:inherit;text-decoration:underline dotted;text-underline-offset:3px">Synthetic demo data</a></div>
+    <div style="margin-top:6px"><a href="https://github.com/deepkantmba-collab/prosense-dashboard/tree/main/docs/ml-breakdown" target="_blank" rel="noopener" style="color:var(--cyan,#22d3ee);text-decoration:none;font-weight:600">Accuracy &amp; Data Docs →</a></div>
     <div style="margin-top:4px"><a href="deck/ProSense_AI_Capstone_Deck.pptx" download rel="noopener" title="Opens in PowerPoint, Keynote or Google Slides, with animations" style="color:var(--cyan,#22d3ee);text-decoration:none;font-weight:600">Capstone Deck (PPT) →</a></div>
     <div style="margin-top:4px"><a href="video/v6/player.html" target="_blank" rel="noopener" style="color:var(--cyan,#22d3ee);text-decoration:none;font-weight:600">Walkthrough Video →</a></div>
   </div>
@@ -1120,7 +1119,7 @@ body.pf-focus #pf-focus-bar{display:flex;}
       <div role="heading" aria-level="1" style="font-size:1.25rem;font-weight:700;color:var(--fg);letter-spacing:0.03em;">👥 Team Intelligence</div>
       <div style="font-size:11px;color:var(--muted);margin-top:2px;">Deep-dive per-member profiles · 6 members · <span class="ps-owner">Deepkant</span>'s team</div>
       <div style="display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:4px 10px;background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.12);border-radius:6px;font-size:11px;color:rgba(0,212,255,0.85);font-family:monospace;letter-spacing:.03em;">
-        ⚡ Synthetic demo profiles &nbsp;·&nbsp; Model trained on ProSense_Training_Data_5000_v4.csv (5,000 rows) &nbsp;·&nbsp; RF AUC 0.9021 · F1 0.859 · Prec 0.903 · Rec 0.818 &nbsp;·&nbsp; Model trained (v4 data)
+        ⚡ Synthetic demo profiles &nbsp;·&nbsp; Model trained on ProSense_Training_Data_5000_v2.csv (5,000 rows) &nbsp;·&nbsp; RF AUC 0.9021 · F1 0.859 · Prec 0.903 · Rec 0.818 &nbsp;·&nbsp; Model trained (v2 data)
       </div>
     </div>
 
@@ -1730,19 +1729,19 @@ body.pf-focus #pf-focus-bar{display:flex;}
 
   <!-- REAL DATA SUMMARY BANNER -->
   <div style="margin-top:20px;padding:14px 20px;background:rgba(0,212,170,0.06);border:1px solid rgba(0,212,170,0.2);border-radius:12px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;font-size:13px">
-    <div style="color:var(--teal);font-weight:700;font-size:14px">📊 Powered by a Trained Model — ProSense_Training_Data_5000_v4.csv · Model trained on v4 data · RF AUC 0.9021 · Trained on synthetic data</div>
-    <div><span style="color:var(--muted)">Dataset:</span> <strong>5,000 rows · 53 columns · 0 nulls</strong></div>
+    <div style="color:var(--teal);font-weight:700;font-size:14px">📊 Powered by a Trained Model — ProSense_Training_Data_5000_v2.csv · Model trained on v2 data · RF AUC 0.9021 · Trained on synthetic data</div>
+    <div><span style="color:var(--muted)">Dataset:</span> <strong>5,000 rows · 29 columns · 0 nulls</strong></div>
     <div><span style="color:var(--muted)">Sources:</span> IBM HR · Burnout WFH · Engagement Survey · Mental Health Tech</div>
     <div><span style="color:var(--muted)">At-Risk (label=1):</span> <strong style="color:var(--red)">67.1%</strong></div>
     <div><span style="color:var(--muted)">Training-set avg PsySafe:</span> <strong style="color:var(--yellow)">45 / 100</strong></div>
     <div><span style="color:var(--muted)">Training-set avg Burnout:</span> <strong style="color:var(--red)">64.7%</strong></div>
     <div><span style="color:var(--muted)">Overtime flagged:</span> <strong>42.7%</strong></div>
-    <div><span style="color:var(--muted)">Pillars enriched:</span> <strong style="color:var(--purple)">7 · 4 cols each</strong></div>
+    <div><span style="color:var(--muted)">Pillars enriched:</span> <strong style="color:var(--purple)">7 pillar scores</strong></div>
   </div>
 
   <!-- DATASET VERSION HISTORY -->
   <div style="margin-top:12px;padding:14px 20px;background:rgba(124,111,247,0.05);border:1px solid rgba(124,111,247,0.2);border-radius:12px;font-size:13px">
-    <div style="font-weight:700;color:var(--purple);margin-bottom:10px">📦 Dataset Evolution — v1 → v4 (Iterative ML Development)</div>
+    <div style="font-weight:700;color:var(--purple);margin-bottom:10px">📦 Dataset Evolution — v1 → v2 (Iterative ML Development)</div>
     <div style="display:flex;gap:0;align-items:stretch;flex-wrap:wrap">
       <div style="flex:1;padding:8px 12px;background:rgba(42,47,74,0.6);border-radius:8px 0 0 8px;border:1px solid var(--border)">
         <div style="color:var(--muted);font-size:12px;font-weight:600">v1 · Baseline</div>
@@ -1750,22 +1749,10 @@ body.pf-focus #pf-focus-bar{display:flex;}
         <div style="color:var(--muted);font-size:12px">Raw blended data · 4 sources merged</div>
       </div>
       <div style="width:20px;display:flex;align-items:center;justify-content:center;color:var(--muted)">→</div>
-      <div style="flex:1;padding:8px 12px;background:rgba(42,47,74,0.6);border:1px solid var(--border)">
-        <div style="color:var(--muted);font-size:12px;font-weight:600">v2</div>
-        <div style="font-weight:700;color:var(--text);margin:2px 0">29 cols</div>
-        <div style="color:var(--muted);font-size:12px">+ PsySafe enrichment · 4 derived cols</div>
-      </div>
-      <div style="width:20px;display:flex;align-items:center;justify-content:center;color:var(--muted)">→</div>
-      <div style="flex:1;padding:8px 12px;background:rgba(42,47,74,0.6);border:1px solid var(--border)">
-        <div style="color:var(--muted);font-size:12px;font-weight:600">v3</div>
-        <div style="font-weight:700;color:var(--text);margin:2px 0">41 cols</div>
-        <div style="color:var(--muted);font-size:12px">+ Burnout · Collaboration · Speak-Up pillars</div>
-      </div>
-      <div style="width:20px;display:flex;align-items:center;justify-content:center;color:var(--muted)">→</div>
       <div style="flex:1;padding:8px 12px;background:rgba(0,212,170,0.08);border-radius:0 8px 8px 0;border:1px solid rgba(0,212,170,0.3)">
-        <div style="color:var(--teal);font-size:12px;font-weight:600">v4 · CURRENT ✅</div>
-        <div style="font-weight:700;color:var(--teal);margin:2px 0">53 cols</div>
-        <div style="color:var(--muted);font-size:12px">+ WLB · Job Sat · AI Adoption · 0 nulls</div>
+        <div style="color:var(--teal);font-size:12px;font-weight:600">v2 · CURRENT ✅</div>
+        <div style="font-weight:700;color:var(--teal);margin:2px 0">29 cols</div>
+        <div style="color:var(--muted);font-size:12px">+ PsySafe enrichment · 4 derived cols · 0 nulls</div>
       </div>
     </div>
   </div>
@@ -1861,7 +1848,7 @@ body.pf-focus #pf-focus-bar{display:flex;}
       <div class="rbar-bg"><div class="rbar-fill" id="attrition-bar" style="width:92%;background:var(--orange)"></div></div>
       <div class="model-story">
         Tracking <strong><span class="ps-owner">Deepkant</span>'s full team</strong> — remote work, 1:1 frequency, overtime, environment satisfaction, manager tenure and training frequency (the 6 features it was trained on).
-        Risk probability for Arjun: <strong style="color:var(--orange)">0.92</strong> · Model AUC 0.90 · F1 0.86 · <em>trained on v4 data</em>.
+        Risk probability for Arjun: <strong style="color:var(--orange)">0.92</strong> · Model AUC 0.90 · F1 0.86 · <em>trained on v2 data</em>.
       </div>
     </div>
 
@@ -1877,7 +1864,7 @@ body.pf-focus #pf-focus-bar{display:flex;}
       <div class="rbar-bg"><div class="rbar-fill" id="burnout-bar" style="width:98%;background:var(--red)"></div></div>
       <div class="model-story">
         Watching <strong>Arjun</strong> — remote work, env_satisfaction 0.43, 1:1 frequency 0.44.
-        Risk probability: <strong style="color:var(--red)">0.98</strong> · Model AUC 0.89 · F1 0.86 · <em>trained on v4 data</em>. Both trained models predict the same "at-risk" label from the same 6 features.
+        Risk probability: <strong style="color:var(--red)">0.98</strong> · Model AUC 0.89 · F1 0.86 · <em>trained on v2 data</em>. Both trained models predict the same "at-risk" label from the same 6 features.
       </div>
     </div>
 
@@ -1924,7 +1911,7 @@ body.pf-focus #pf-focus-bar{display:flex;}
       <div class="card-title">SHAP Explainability — Random Forest (primary model) · Arjun</div>
       <div class="muted" style="margin-bottom:12px">Why did the model rate an Arjun-like profile at 0.92?
         Top SHAP drivers: remote work (+0.19), low 1:1 frequency 0.44 (+0.11), overtime (+0.08), low env_satisfaction 0.43 (+0.03).
-        <span class="ps-owner">Deepkant</span>'s compliance team sees this — not just the score. <em style="color:var(--purple)">(Random Forest · trained on v4 data)</em></div>
+        <span class="ps-owner">Deepkant</span>'s compliance team sees this — not just the score. <em style="color:var(--purple)">(Random Forest · trained on v2 data)</em></div>
       <div id="shap-bars"></div>
       <div class="muted mt" style="font-size:12px">
         Planned: SHAP values versioned alongside the model artifact in an MLflow registry, with an audit trail (designed, not yet built)
@@ -2561,7 +2548,7 @@ body.pf-focus #pf-focus-bar{display:flex;}
         <div style="padding-left:16px;color:var(--muted)">
           Live signal data (GitHub/Jira/Slack APIs)<br>
           + Historical patterns (90-day Feast store)<br>
-          + NLP pillar scores (7 pillars × 4 cols each)<br>
+          + PsySafe text scoring (4 derived columns)<br>
           + Intervention outcome history<br>
           = Complete risk context before scoring
         </div>
@@ -2670,7 +2657,7 @@ body.pf-focus #pf-focus-bar{display:flex;}
 
     </div>
     <div style="margin-top:10px;padding:8px 12px;background:rgba(255,71,87,0.06);border-radius:6px;font-size:13px;color:var(--muted);border:1px solid rgba(255,71,87,0.15)">
-      Current status: <strong style="color:var(--yellow)">PoC — demonstrable to design partners and academic panels.</strong> Not MVP. The v4 model is trained. Next step to MVP: connect one real (consented) data source + define consent framework + run a real pilot.
+      Current status: <strong style="color:var(--yellow)">PoC — demonstrable to design partners and academic panels.</strong> Not MVP. The model is trained. Next step to MVP: connect one real (consented) data source + define consent framework + run a real pilot.
     </div>
   </div>
 
@@ -2683,7 +2670,7 @@ body.pf-focus #pf-focus-bar{display:flex;}
   </div><!-- end dash-area -->
 
   <!-- DATA BANNER -->
-  <div id="data-banner">Training dataset &nbsp;·&nbsp; ProSense_Training_Data_5000_v4.csv &nbsp;·&nbsp; 5,000 rows &nbsp;·&nbsp; 53 columns &nbsp;·&nbsp; 0 nulls &nbsp;·&nbsp; Synthetic training data &nbsp;·&nbsp; Seven behavioural pillars enriched</div>
+  <div id="data-banner">Training dataset &nbsp;·&nbsp; ProSense_Training_Data_5000_v2.csv &nbsp;·&nbsp; 5,000 rows &nbsp;·&nbsp; 29 columns &nbsp;·&nbsp; 0 nulls &nbsp;·&nbsp; Synthetic training data &nbsp;·&nbsp; Seven behavioural pillars enriched</div>
 
 </div><!-- end main-wrap -->
 
@@ -3984,7 +3971,7 @@ function setRibbon(name) {}
 
 
 // ══════════ TEAM TABLE ══════════
-// Source: ProSense_Training_Data_5000_v4.csv — 6 representative rows (real data)
+// Source: ProSense_Training_Data_5000_v2.csv — 6 representative rows (real data)
 const LV_MEMBERS = [
   { name:'Arjun (Sr Eng)', psysafe:22, burnout:97, aiRisk:85, flag:'crit', highlight:true },
   { name:'Meera',          psysafe:41, burnout:68, aiRisk:78, flag:'high' },
@@ -4044,7 +4031,7 @@ setInterval(liveUpdateTable, 5000);
 setTimeout(lvRenderRadar, 100);
 
 // ══════════ MODEL SCORES LIVE ══════════
-// HGB (0.98) + RF (0.92): Arjun-like profile probability from trained v4 models
+// HGB (0.98) + RF (0.92): Arjun-like profile probability from trained v2 models
 // Delivery (0.55) + AI Risk (0.87): scenario scores, models not in Step 12 scope
 function liveModels() {
   const jitter = v => Math.round(Math.max(0.40,Math.min(0.99, v+(Math.random()-.5)*0.008))*100)/100;
@@ -4061,7 +4048,7 @@ function liveModels() {
 setInterval(liveModels, 4000);
 
 // ══════════ SHAP ══════════
-// Real features from Step 12 leak-free retrain on v4 (6 surviving features, outcome columns excluded)
+// Real features from Step 12 leak-free retrain on v2 (6 surviving features, outcome columns excluded)
 // SHAP values from PY__train_clean.py (Arjun-like row: env_sat=0.43, 1:1_freq=0.44, training=0.66, tenure=4.2, overtime=1, remote=1)
 const SHAP = [
   { label:'Remote work (yes)',           val:.187, dir:'pos' },
@@ -4087,7 +4074,7 @@ function renderSHAP() {
 }
 
 // ══════════ PSI METERS ══════════
-// REAL calculation on the synthetic v4 data (03_CODE/PY__psi_demo.py -> 06_GUIDES/JSON__psi_demo.json).
+// REAL calculation on the synthetic v2 data (03_CODE/PY__psi_demo.py -> 06_GUIDES/JSON__psi_demo.json).
 // base = training split vs held-out split (same population). stress = a shift injected on purpose to test the monitor.
 // No drift has been observed and nothing here refreshes live: values are fixed outputs of that script.
 const PSI_FEATURES = [
@@ -4116,7 +4103,7 @@ function renderPSI() {
 }
 
 // ══════════ RADAR CHART (Tab 1) ══════════
-// Radar values sourced from v4 dataset: healthy cohort (label=0) vs high-risk cohort
+// Radar values sourced from v2 dataset: healthy cohort (label=0) vs high-risk cohort
 const RADAR_LABELS = ['Voice\nCadence','AI\nScrutiny','Meeting\nInput','Code\nDepth','Feedback\nOpenness'];
 const RADAR_TEAM =  [0.54, 0.49, 0.68, 0.62, 0.35];  // label=0 cohort averages
 const RADAR_ARJUN = [0.31, 0.36, 0.62, 0.43, 0.43];  // high-risk cohort averages
@@ -4196,7 +4183,7 @@ function lvRenderRadar() {
 }
 
 // ══════════ MODEL PERFORMANCE CHART (Tab 2) ══════════
-// Burnout + Attrition: real Step 12 metrics from v4 training (prosense_metrics.json)
+// Burnout + Attrition: real Step 12 metrics from v2 training (prosense_metrics.json)
 // Delivery + AI Risk: illustrative scenario scores (not in Step 12 scope)
 const MODELS_PERF = [
   { name:'At-Risk B\n(HGB)',       p:0.900, r:0.817, f:0.856, col:'var(--red)' },
@@ -5269,10 +5256,10 @@ function PSA_ENGINE(getEnv){
   K('approach','Approach: 7 steps from data to action','approach,steps,method,methodology,pipeline,how was it built,process,workflow,how did you build,how it works,end to end',
     '<ol><li><b>Collect</b>: 5,000 rows from 4 public datasets</li><li><b>Score text</b>: 7 pillars, 420 workplace phrases</li><li><b>Clean</b>: drop outcome columns, then VIF check, 38 → 6 features</li><li><b>Train</b>: Random Forest vs HistGradientBoosting</li><li><b>Explain</b>: SHAP shows why</li><li><b>Act</b>: dashboard plus a human-led intervention</li><li><b>Monitor</b>: drift check and retrain <i>(designed)</i></li></ol><p>Principles: use ML only where it helps, simple explainable models first, honest Trained/Designed labels, and a human in the loop.</p>',
     {tags:['Trained','Designed'],src:'Deck slide 6',follow:['Why Random Forest?','What is trained vs designed?']});
-  K('data','The data','data,dataset,sources,rows,columns,where does data come from,training data,5000,public datasets,ibm hr,label,target,at risk 67,data versions,v4,53 columns',
-    '<p>4 public datasets were blended into one table of <b>5,000 rows × 53 columns</b> (v4, 0 missing values) and enriched with synthetic team signals.</p>'+
+  K('data','The data','data,dataset,sources,rows,columns,where does data come from,training data,5000,public datasets,ibm hr,label,target,at risk 67,data versions,v2,29 columns',
+    '<p>4 public datasets were blended into one table of <b>5,000 rows × 29 columns</b> (v2, 0 missing values) and enriched with synthetic team signals.</p>'+
     tbl(['Public dataset','Rows'],[['IBM HR Analytics','1,575'],['Burnout (work from home)','1,540'],['Employee Engagement Survey','1,018'],['Mental Health in Tech','867']])+
-    '<p>Versions: v1 (25 cols, raw) → v2 (29, + psychological safety) → v3 (41, + burnout, collaboration, speak-up) → <b>v4 (53, + work-life, job satisfaction, AI adoption)</b>.</p><p>Target label: <b>At Risk 67.1%</b> / Healthy 32.9%.</p>',
+    '<p>Versions: v1 (25 cols, raw) → <b>v2 (29, + psychological safety text scoring, current)</b>.</p><p>Target label: <b>At Risk 67.1%</b> / Healthy 32.9%.</p>',
     {tags:['Synthetic data','Trained'],src:'Deck slide 7 · metrics JSON'});
   K('synthetic','Is the data real?','synthetic,real data,is the data real,fictional,fake data,company data,employee data,real employees,real people,is it real,where does the data come from privacy,confidential',
     '<p><b>No real company or employee data is used anywhere in this project.</b> The training table blends 4 public datasets and synthetic team signals. {{OWNER}}\'s team and every person on the dashboard are <b>fictional</b>.</p><p>The only external signal is public open-source GitHub activity, used as a proxy. Because the data is synthetic, results may not generalise to real teams. That is the biggest open risk, and a real consented pilot is the next step.</p>',
@@ -5379,7 +5366,7 @@ function PSA_ENGINE(getEnv){
   K('tools','Dashboard tools: ⓘ, ⤢, ⛶','dashboard tools,double click,double-click,info icon,enlarge,tooltip,focus view,focus mode,shortcuts,keyboard,how to use dashboard,full screen,f key,hover,question mark,magnify,how do i use',
     '<ul><li><b>ⓘ</b> hover for a pop-up: what the chart shows, how to read it, and whether the data is trained, designed or simulated (58 of them)</li><li><b>⤢</b> opens any chart or tile scaled up to fill the screen, with the text and charts redrawn sharp (54 of them); tall widgets scroll inside the view; <b>Esc</b> closes it</li><li><b>Your name / avatar</b> in the top bar opens an account menu: <b>Switch user</b> (back to Google, test user or guest sign-in) and <b>Log out</b></li><li><b>Double-click</b> any chart or tile to enlarge it too; double-click its title, press <b>Esc</b> or click outside to close</li><li><b>⛶ Focus</b> hides the menu and header; button in the header or press <b>F</b>; <b>Esc</b> exits</li><li><b>/</b> opens this assistant</li></ul>',{tags:['Info'],src:'Deck slide 22'});
   K('versions','Versions and roll back','version,versions,version history,roll back,dashboard rollback,role back,previous version,older version,old version,go back to a version,restore version,which version,what version,changelog,release notes,what changed,difference between versions',
-    '<p>You are on <b>v2.24</b>, the latest. Every release of the dashboard is saved, and you can go back to one at any time:</p><ul><li><b>⚙ Settings › Versions &amp; roll back</b> lists <b>v1.5 to v2.23</b>. Each shows what it added and what it does not have yet</li><li><b>Open</b> shows an older version in this tab, for this browser only. A bar at the bottom brings you back to the latest</li><li><b>Roll back for everyone</b> (site owner): pick a version, copy the git command and run it; Pages updates in about a minute, and the same command with a newer version undoes it</li></ul><p>Releases: v2.24 the left-menu link now opens the Capstone Deck as a PowerPoint file (animations work); v2.23 the ⚙ opens Settings directly, with Quick settings (Full Screen, Focus, Customize, Showcase) on top; v2.22 one menu at a time, collapsible Settings sections, weekly values on the Team Intelligence trends, Risk Timeline proportions, Wellbeing badge at the bottom of the profile · v2.21 (Indigo only) chart labels on sparklines, commits, risk bars and SHAP, plus a sidebar overlap fix · v2.20 (Indigo only) hidden-until-hover scrollbars, floating dropdowns that flip at the screen edge, search in long lists · v2.19 radar-heart logo on every appearance, live motion on Indigo · v2.18 Versions list grouped into Version 2 and Version 1 · v2.17 live radar-heart logo · v2.16 live clickable data points on Slate and Indigo, arrange and resize widgets, translucent logo · v2.14 Slate Home redesign (status line, KPI tiles, next best actions), themed dropdown lists, a cleaner Safe Score gauge, a 22-slide presentation · v2.13 a real drift (PSI) check on the MLOps page, scenario figures labelled · v2.12 Slate appearance · v2.11 focused enlarge for wide cards · v2.10 bigger focused enlarge view, account menu (Switch user, Log out), new footer · v2.9 honest model figures: a data-leak fix, AUC 0.9479 becomes 0.9021 · v2.8 design polish: Inter font, steady text sizes, sharper charts, calmer globe · v2.7 full review: easier-to-read text, Home Team Pulse shows all six people · v2.6 Ask ProSense button moves to the header, cards no longer show empty space · v2.5 narrow-screen layout: the menu becomes a slide-over and pages stack on tablets and phones · v2.4 quality pass: keyboard and screen-reader access, text never below 10 px, reduced-motion support, small fixes · v2.3 fix: the ⚙ menu items respond to clicks, avatar and bell on the far right · v2.2 team name follows the signed-in user on every page, Email alerts row in Settings, Customise / Focus / Settings / Showcase under one ⚙ menu · v2.1 Home de-duplicated (no Team Health bubble, Safe Score card shows only the donut), Menu button on the left · v2.0 simulation drives the Home page, Team Intelligence and the heatmap, Customise per page, ☰ Menu button, Showcase (was Slides), check-in bubble · v1.17 designations optional (Settings switch, off by default), anonymous labels read Team member 1–6, 7 Pillars card can show one member (consent needed) · v1.16 Home clean-up, team label and greeting show the signed-in first name, slide speed and auto-run, Versions only under Settings · v1.15 slide show · v1.14 Versions button in the top bar (removed in v1.16) · v1.13 versions shortcut · v1.12 Privacy Guard · v1.11 guest password · v1.10 test user sign-in · v1.9 version history · v1.8 double-click to enlarge · v1.7 Settings panel · v1.6 this assistant · v1.5 name clean-up. v1.0–v1.4 are early builds kept in git only.</p>',
+    '<p>You are on <b>v2.25</b>, the latest. Every release of the dashboard is saved, and you can go back to one at any time:</p><ul><li><b>⚙ Settings › Versions &amp; roll back</b> lists <b>v1.5 to v2.24</b>. Each shows what it added and what it does not have yet</li><li><b>Open</b> shows an older version in this tab, for this browser only. A bar at the bottom brings you back to the latest</li><li><b>Roll back for everyone</b> (site owner): pick a version, copy the git command and run it; Pages updates in about a minute, and the same command with a newer version undoes it</li></ul><p>Releases: v2.25 the left-menu "Synthetic demo data" label downloads the training data CSV and the View Presentation link is removed; v2.24 the left-menu link now opens the Capstone Deck as a PowerPoint file (animations work); v2.23 the ⚙ opens Settings directly, with Quick settings (Full Screen, Focus, Customize, Showcase) on top; v2.22 one menu at a time, collapsible Settings sections, weekly values on the Team Intelligence trends, Risk Timeline proportions, Wellbeing badge at the bottom of the profile · v2.21 (Indigo only) chart labels on sparklines, commits, risk bars and SHAP, plus a sidebar overlap fix · v2.20 (Indigo only) hidden-until-hover scrollbars, floating dropdowns that flip at the screen edge, search in long lists · v2.19 radar-heart logo on every appearance, live motion on Indigo · v2.18 Versions list grouped into Version 2 and Version 1 · v2.17 live radar-heart logo · v2.16 live clickable data points on Slate and Indigo, arrange and resize widgets, translucent logo · v2.14 Slate Home redesign (status line, KPI tiles, next best actions), themed dropdown lists, a cleaner Safe Score gauge, a 22-slide presentation · v2.13 a real drift (PSI) check on the MLOps page, scenario figures labelled · v2.12 Slate appearance · v2.11 focused enlarge for wide cards · v2.10 bigger focused enlarge view, account menu (Switch user, Log out), new footer · v2.9 honest model figures: a data-leak fix, AUC 0.9479 becomes 0.9021 · v2.8 design polish: Inter font, steady text sizes, sharper charts, calmer globe · v2.7 full review: easier-to-read text, Home Team Pulse shows all six people · v2.6 Ask ProSense button moves to the header, cards no longer show empty space · v2.5 narrow-screen layout: the menu becomes a slide-over and pages stack on tablets and phones · v2.4 quality pass: keyboard and screen-reader access, text never below 10 px, reduced-motion support, small fixes · v2.3 fix: the ⚙ menu items respond to clicks, avatar and bell on the far right · v2.2 team name follows the signed-in user on every page, Email alerts row in Settings, Customise / Focus / Settings / Showcase under one ⚙ menu · v2.1 Home de-duplicated (no Team Health bubble, Safe Score card shows only the donut), Menu button on the left · v2.0 simulation drives the Home page, Team Intelligence and the heatmap, Customise per page, ☰ Menu button, Showcase (was Slides), check-in bubble · v1.17 designations optional (Settings switch, off by default), anonymous labels read Team member 1–6, 7 Pillars card can show one member (consent needed) · v1.16 Home clean-up, team label and greeting show the signed-in first name, slide speed and auto-run, Versions only under Settings · v1.15 slide show · v1.14 Versions button in the top bar (removed in v1.16) · v1.13 versions shortcut · v1.12 Privacy Guard · v1.11 guest password · v1.10 test user sign-in · v1.9 version history · v1.8 double-click to enlarge · v1.7 Settings panel · v1.6 this assistant · v1.5 name clean-up. v1.0–v1.4 are early builds kept in git only.</p>',
     {tags:['Info'],src:'Admin settings › Versions & roll back · deck slide 24'});
   K('v2features','What is new in v2.0','v2.0,v2,what is new,new features,latest release,hide menu,hide navigation,menu button,customise page,customize page,check-in,needs a check-in,simulation charts,sphere speed',
     '<p><b>v2.0</b> (18 Nov 2026):</p><ul><li><b>Simulation</b> now moves the Home bubbles, Safe Score, 7 Pillars card, Gap radar, the Reports heatmap and the Team Intelligence profile, not only Team Pulse. Reset restores everything. The Risk Signals page and the story-page visuals are fixed illustrations and do not move</li><li>The <b>sphere</b> spins faster at higher simulation speeds</li><li><b>Needs a check-in</b> bubble on Home: members at critical or high risk, out of 6</li><li><b>Customise</b> opens the panel list for the page you are on; Reset applies to that page only</li><li><b>☰ Menu</b> (top left, from v2.1; it was top right in v2.0) hides or shows the left navigation bar</li><li>Date and time now sit after the user name; Settings › Account shows the signed-in user; <b>▶ Showcase</b> is the new name for Slides</li></ul>',
@@ -6407,9 +6394,10 @@ html.ps-slate #home-pillars>div>span:first-child{width:140px!important}
   }
 
   /* ───────── versions & roll back ───────── */
-  var CUR = 'v2.24';
+  var CUR = 'v2.25';
   var PUB = 'https://deepkantmba-collab.github.io/prosense-dashboard/';
   var VERS = [
+    {v:'v2.25', d:'13 Dec 2026', t:'Synthetic demo data download; View Presentation removed', add:['Left menu: "Synthetic demo data" is now a link that downloads the synthetic training data (5,000 rows, CSV, v2)','Left menu: the View Presentation link is removed; the Capstone Deck (PPT) link stays','Training data is now described as 5,000 rows × 29 columns (v2) everywhere: data banner, version timeline, help, deck, presentation and docs']},
     {v:'v2.24', d:'13 Dec 2026', t:'Capstone Deck opens as PowerPoint', add:['Left menu: the Capstone Deck link now opens the PowerPoint file (AIPL Capstone Final v5) so its animations work; it downloads and opens in PowerPoint, Keynote or Google Slides','The PDF copy of the deck is still on the site at deck/ProSense_AI_Capstone_Deck.pdf, without animations']},
     {v:'v2.23', d:'12 Dec 2026', t:'⚙ opens Settings directly, Quick settings', add:['The ⚙ button in the top bar now opens the Settings panel straight away; the small drop-down is gone','New Quick settings section at the top of Settings: Full Screen, Focus, Customize and Showcase in one tap','The existing settings now sit under an All settings heading, unchanged','Product name fixed: ProSense AI (the sign-in screen, left menu and header no longer repeat AI)','Home action card label: This month (was This sprint)','The recommended-intervention card is named Ask ProSense AI; Settings has a Method section switch (from the 12 Dec updates)']},
     {v:'v2.22', d:'19 Nov 2026', t:'One menu at a time, Settings accordions, labelled trends', add:['Every appearance: opening the account menu, the ⚙ menu, notifications or Settings closes any other open menu first','Settings: Account, Page, Alerts, Display, Privacy, Demo tools and Versions & roll back are collapsible sections, all closed when Settings opens; opening one closes the others','Team Intelligence trends (Slack messages, stand-up contributions, PR review depth) show every weekly value, W1 to W7, the unit and the W1 to W7 change; the v2.21 chart labels now show on every appearance','Risk Timeline keeps its proportions instead of stretching sideways, with evenly spaced weeks','Team Intelligence: the Wellbeing signal badge moved to the bottom of the profile panel']},

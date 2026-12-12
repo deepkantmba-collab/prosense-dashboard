@@ -4,7 +4,7 @@ All data in the demo is synthetic or public. The people on the dashboard (includ
 
 ## 1. The training table
 
-**5,000 rows × 53 columns, one row per person, 0 missing values.** It blends four public datasets into one harmonised table:
+**5,000 rows × 29 columns, one row per person, 0 missing values.** It blends four public datasets into one harmonised table:
 
 | Source dataset | Rows | At-risk share |
 |---|---|---|
@@ -16,16 +16,16 @@ All data in the demo is synthetic or public. The people on the dashboard (includ
 
 ![Data composition](data_composition.png)
 
-The table grew in versions, each adding a pillar: v1 25 columns (raw) → v2 29 (+ psychological safety) → v3 41 (+ burnout, collaboration, speak-up) → v4 **53** (+ work-life balance, job satisfaction, AI adoption).
+The table grew from v1 (25 columns, raw) to **v2 (29 columns, the current table)**, which adds four psychological-safety text-scoring columns. The download on the dashboard (`data/ProSense_Training_Data_5000_v2.csv`) is this table.
 
 **The at-risk label.** It is derived, not hand-labelled. Reconstructed from the data, it follows the rule *at risk if burnout_risk > 0.63, or psysafe_score < 0.4, or attrition_risk = 1*, and about 97% of rows match it. None of the label's input columns are used as model features.
 
-## 2. All 53 data points, by group
+## 2. All 29 data points, by group
 
 | Group | Columns | What they are | Used by the model? |
 |---|---|---|---|
 | Context | 7: source, team_id, team_size, manager_tenure_yrs, avg_age, dept, remote_work | Where the row came from and basic team context | Two of them: manager_tenure_yrs and remote_work |
-| Seven pillars | 36: for each of psychological safety, speak-up, collaboration, burnout, work-life balance, job satisfaction and AI adoption, a score, a band, a short text justification, and a text-derived score and band | The dashboard's pillar view. Text-derived scores come from the project's 420-phrase engine (60 phrases × 7 pillars) | **No.** They were removed in feature selection (see section 4) |
+| Seven pillars | 12: seven pillar scores (psysafe_score, speak_up_rate, collaboration_index, burnout_risk, work_life_balance, job_satisfaction, ai_adoption_score), plus for psychological safety a band, a short text justification, a text-derived score and band, and speak_up_justification_factor | The dashboard's pillar view. Text-derived scores come from the project's 420-phrase engine (60 phrases × 7 pillars) | **No.** They were removed in feature selection (see section 4) |
 | Behaviour and survey | 6: env_satisfaction, relationship_satisfaction, training_frequency, overtime_flag, one_on_one_frequency, incident_count | Everyday working conditions | Four of them |
 | Outcomes | 3: intervention_triggered, outcome_score, attrition_risk | What happened afterwards | **No.** Removed first, because they leak the answer |
 | Label | 1: label | At risk or healthy | The thing being predicted |

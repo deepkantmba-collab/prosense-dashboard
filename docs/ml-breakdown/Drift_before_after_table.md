@@ -17,6 +17,6 @@ Before = held-out split (n=1,000) vs training split (n=4,000), no shift. After =
 | KS statistic | 0.046 (p = 0.069) | 0.163 (p = 5.3e-19) |
 | Mean predicted risk | 0.594 | 0.701 |
 
-PSI rule of thumb: below 0.1 stable, 0.1 to 0.2 warning, above 0.2 alert. Source: the project PSI demo script (PY__psi_demo.py) run on the synthetic v4 training data. Synthetic data; shift is injected.
+PSI rule of thumb: below 0.1 stable, 0.1 to 0.2 warning, above 0.2 alert. Source: the project PSI demo script (PY__psi_demo.py) run on the synthetic v2 training data. Synthetic data; shift is injected.
 
 ![Drift before vs after](chart_drift_before_after.png)
