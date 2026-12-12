@@ -2236,7 +2236,7 @@ body.pf-focus #pf-focus-bar{display:flex;}
   <div class="grid-2">
     <div>
       <!-- The intervention -->
-      <div class="card-title" style="margin-bottom:12px">Saarthi AI — Recommended Intervention</div>
+      <div class="card-title" style="margin-bottom:12px">Ask ProSense AI — Recommended Intervention</div>
       <div class="int-card" style="border-color:var(--red)">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
           <span class="badge br">Blind AI Trust · HIGH</span>
@@ -4835,7 +4835,7 @@ function lvNav(el, name) {
     ["the analogy that makes this real", "A plain-language story about why models go stale.", "A spam filter trained in 2020 misses 2026 scams. A burnout model trained before AI copilots can miss today's behaviour.", ""],
 
     // ── Resolution ──
-    ["saarthi ai", "The AI's recommended intervention for the manager.", "Read the action, the expected PsySafe gain and the exercise to run tomorrow.", "Designed / simulated"],
+    ["ask prosense ai", "The AI's recommended intervention for the manager.", "Read the action, the expected PsySafe gain and the exercise to run tomorrow.", "Designed / simulated"],
     ["psysafe score trend", "The team's psychological-safety score over 12 weeks.", "The score falls until the intervention at Week 9, then recovers. The alert threshold is 60.", "Simulated pilot"],
     ["closed loop", "How the result of an intervention feeds back into the model.", "Intervention, outcome logged as ground truth, retraining, better precision next cycle.", "Designed"],
     ["simulated pilot", "The headline results of the 90-day simulated pilot.", "Arrows show the change: delivery risk down 31%, meeting candor up 24%, silent dissent down 40%, attrition risk down 18%. All simulated on synthetic data.", "Simulated pilot"],
@@ -5822,6 +5822,7 @@ body.ps-sim-on #ps-simbar{display:flex}
 #ps-sim-chips span b{color:#fff;margin-left:4px;font-variant-numeric:tabular-nums}
 #ps-sim-ev{flex:1 1 100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d6c9ff;font-size:.72rem}
 body.ps-noassist #ps-fab,body.ps-noassist #ps-panel{display:none!important}
+body.ps-nometh #nav-grp-h,body.ps-nometh #nav-grp-body,body.ps-nometh #ps-sl-method{display:none!important}
 #ps-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:9800;background:#111833;border:1px solid rgba(0,212,255,.4);color:#fff;border-radius:12px;padding:9px 16px;font:600 .78rem var(--font);display:none;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .ps-v{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:rgba(255,255,255,.03)}
 .ps-v.cur{border-color:rgba(46,213,115,.45);background:rgba(46,213,115,.06)}
@@ -6019,7 +6020,7 @@ html.ps-slate #home-pillars>div>span:first-child{width:140px!important}
     function sec(label,before){if(before) before.insertAdjacentElement('beforebegin',mk('<div class="ps-sl-sec ps-sl-only" aria-hidden="true">'+label+'</div>'));}
     function find(t){return items.filter(function(x){return txt(x).indexOf(t)>=0})[0]}
     var rep=find('Reports');
-    sec('Overview',find('Home')); sec('Understand',find('Team Intelligence')); sec('Act',rep); sec('Method',$('nav-grp-h'));
+    sec('Overview',find('Home')); sec('Understand',find('Team Intelligence')); sec('Act',rep); sec('Method',$('nav-grp-h')); try{ var ml=$('nav-grp-h').previousElementSibling; if(ml&&ml.classList.contains('ps-sl-sec')) ml.id='ps-sl-method'; }catch(e){}
     var orig=[].filter.call(document.querySelectorAll('#nav-grp-body .nav-item'),function(x){return txt(x).indexOf('Resolution')>=0})[0];
     if(orig&&rep){
       orig.classList.add('ps-sl-hide');
@@ -6099,7 +6100,7 @@ html.ps-slate #home-pillars>div>span:first-child{width:140px!important}
 (function(){
   'use strict';
   var KEY = 'prosense_prefs_v1';
-  var P = {theme:'indigo', anon:false, sim:false, assistant:true, desig:false, arrange:false};
+  var P = {theme:'indigo', anon:false, sim:false, assistant:true, desig:false, arrange:false, method:true};
   try { var s = JSON.parse(localStorage.getItem(KEY)||'{}'); Object.keys(P).forEach(function(k){ if (k in s && typeof s[k]===typeof P[k]) P[k]=s[k]; }); } catch(e){}
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e){} }
   function $(id){ return document.getElementById(id); }
@@ -6135,6 +6136,7 @@ html.ps-slate #home-pillars>div>span:first-child{width:140px!important}
     '<div class="ps-s-sec">DEMO TOOLS</div>'+
     '<div class="ps-s-row"><div><b>Simulation controls <span class="ps-s-state" id="ps-st-sim">OFF</span></b><p>Show Run, Reset and 1× / 4× / 10× controls under the header. Plays the simulated 90-day pilot on synthetic data.</p></div>'+sw('ps-sw-sim','Simulation controls')+'</div>'+
     '<div class="ps-s-row"><div><b>Ask ProSense AI assistant <span class="ps-s-state" id="ps-st-as">ON</span></b><p>Show the chat button in the corner.</p></div>'+sw('ps-sw-as','Assistant')+'</div>'+
+    '<div class="ps-s-row"><div><b>Method section <span class="ps-s-state" id="ps-st-meth">ON</span></b><p>Show the Method group (Story &amp; Platform) in the left menu. Switch it off for a shorter menu during a demo; the pages are still there when you switch it back on.</p></div>'+sw('ps-sw-meth','Method section')+'</div>'+
     '<div class="ps-s-sec" id="ps-s-versions">VERSIONS &amp; ROLL BACK</div>'+
     '<div class="ps-s-note" style="background:rgba(0,212,255,.06);border-color:rgba(0,212,255,.22);color:#a9c7d6">Every release is saved. <b>Open</b> shows an older version in this tab (this browser only; the public link is not changed). A bar at the bottom brings you back to the latest. Each version lists what it added and what it does not have yet.</div>'+
     '<div id="ps-vlist"></div>'+
@@ -6231,6 +6233,7 @@ html.ps-slate #home-pillars>div>span:first-child{width:140px!important}
   window.psArrangeToggle=function(){ $('ps-sw-arr').click(); };
   /* ───────── assistant toggle ───────── */
   $('ps-sw-as').addEventListener('click', function(){ P.assistant=!P.assistant; save(); body.classList.toggle('ps-noassist',!P.assistant); sync(); });
+  $('ps-sw-meth').addEventListener('click', function(){ P.method=!P.method; save(); body.classList.toggle('ps-nometh',!P.method); sync(); toast(P.method?'Method section shown':'Method section hidden'); });
 
   /* ───────── page / account ───────── */
   function mailState(){ var el=$('ps-st-mail'); if(!el) return; var ok=false; try{ ok=!!(EMAIL_CONFIG.serviceId&&EMAIL_CONFIG.templateId&&EMAIL_CONFIG.publicKey&&EMAIL_CONFIG.recipients.length); }catch(e){} el.textContent=ok?'SET UP':'NOT SET UP'; el.classList.toggle('on',ok); }
@@ -6241,7 +6244,7 @@ html.ps-slate #home-pillars>div>span:first-child{width:140px!important}
     try{ testEmail(); toast('Sending a test email…'); }catch(e){ toast('Could not send the test email'); } });
   $('ps-s-cust').addEventListener('click', function(){ openSet(false); try{ openCustomize(); }catch(e){ toast('Customise is not available here'); } });
   $('ps-s-out').addEventListener('click', function(){ location.reload(); });
-  $('ps-s-def').addEventListener('click', function(){ P={theme:'indigo',anon:false,sim:false,assistant:true,desig:false,arrange:false}; body.classList.remove('ps-arrange'); try{ if(window.psLayout) window.psLayout.reset(true); }catch(e){} save(); applyTheme(); body.classList.remove('ps-show-desig'); setAnon(false); showSim(false); body.classList.remove('ps-noassist'); sync(); toast('Defaults restored'); });
+  $('ps-s-def').addEventListener('click', function(){ P={theme:'indigo',anon:false,sim:false,assistant:true,desig:false,arrange:false,method:true}; body.classList.remove('ps-arrange'); body.classList.remove('ps-nometh'); try{ if(window.psLayout) window.psLayout.reset(true); }catch(e){} save(); applyTheme(); body.classList.remove('ps-show-desig'); setAnon(false); showSim(false); body.classList.remove('ps-noassist'); sync(); toast('Defaults restored'); });
 
   /* ───────── simulation (simulated 90-day pilot, synthetic data) ───────── */
   var S = {t:0, run:false, speed:1, active:false, last:0, raf:0, fired:{}, psTxt:null};
@@ -6381,7 +6384,7 @@ html.ps-slate #home-pillars>div>span:first-child{width:140px!important}
   function sync(){
     [].forEach.call($('ps-s-theme').children,function(b){ b.classList.toggle('on', b.getAttribute('data-t')===P.theme); });
     setSw('ps-sw-fs','ps-st-fs',fsOn()); setSw('ps-sw-focus','ps-st-focus',body.classList.contains('pf-focus'));
-    setSw('ps-sw-anon','ps-st-anon',P.anon); setSw('ps-sw-desig','ps-st-desig',P.desig); setSw('ps-sw-sim','ps-st-sim',P.sim); setSw('ps-sw-as','ps-st-as',P.assistant); setSw('ps-sw-arr','ps-st-arr',P.arrange);
+    setSw('ps-sw-anon','ps-st-anon',P.anon); setSw('ps-sw-desig','ps-st-desig',P.desig); setSw('ps-sw-sim','ps-st-sim',P.sim); setSw('ps-sw-as','ps-st-as',P.assistant); setSw('ps-sw-meth','ps-st-meth',P.method); setSw('ps-sw-arr','ps-st-arr',P.arrange);
   }
 
   /* ───────── versions & roll back ───────── */
@@ -6479,7 +6482,7 @@ html.ps-slate #home-pillars>div>span:first-child{width:140px!important}
   };
 
   /* ───────── start-up ───────── */
-  applyTheme(); body.classList.toggle('ps-arrange',P.arrange); body.classList.toggle('ps-noassist',!P.assistant); body.classList.toggle('ps-sim-on',P.sim);
+  applyTheme(); body.classList.toggle('ps-arrange',P.arrange); body.classList.toggle('ps-noassist',!P.assistant); body.classList.toggle('ps-nometh',!P.method); body.classList.toggle('ps-sim-on',P.sim);
   body.classList.toggle('ps-show-desig',P.desig);
   if (P.anon) setAnon(true);
   sync(); render();
@@ -7139,7 +7142,7 @@ html.ps-indigo body:not(.ps-arrange) .stat-tile:hover{transform:translateY(-6px)
     cols.forEach(function(c,i){ s+='<circle cx="50" cy="50" r="40" stroke="'+c+'" style="stroke-dasharray:'+(seg-4).toFixed(1)+' '+C+';stroke-dashoffset:-'+(i*seg).toFixed(1)+'"/>'; });
     d.innerHTML=s+'</g></svg><div class="c"><b>'+n+'</b>Members</div>';
   }
-  var TI=[[/after-hours/,'🌙'],[/saarthi|intervention/,'🧭'],[/don't monitor|dont monitor/,'🚨'],[/pulse/,'💓'],[/risk overview|risk register|risk score|scorecard/,'🛡️'],[/deep dive/,'🔍'],[/timeline|trend/,'📈'],[/live risk|signals feeding|key signals|usage signals/,'📡'],[/radar/,'🕸️'],[/pillar scores|pillar/,'🏛️'],[/slack/,'💬'],[/stand-up/,'🗣️'],[/pr review/,'🧑‍💻'],[/team comparison/,'👥'],[/adoption recommend|recommendations/,'💡'],[/ai adoption/,'🤖'],[/tool usage/,'🧰'],[/commits/,'💻'],[/pr response/,'⏱️'],[/simulation|pilot/,'🧪'],[/heatmap/,'🔥'],[/limitation|challenge/,'⚠️'],[/hide expertise/,'🙈'],[/meeting contribution/,'🎤'],[/accepted unchanged/,'📥'],[/psysafe/,'🧠'],[/gap/,'🧩'],[/plain english|layman/,'📖'],[/shap/,'🔬'],[/bert|transformer/,'🧠'],[/registry/,'🗂️'],[/privacy/,'🔒'],[/accurate|precision/,'🎯'],[/psi monitor|monitor/,'📉'],[/retrain/,'🔄'],[/don't monitor|dont monitor/,'🚨'],[/analogy/,'💭'],[/saarthi|intervention/,'🧭'],[/closed loop/,'♻️'],[/before vs after/,'⚖️'],[/on the ground/,'🏢'],[/vision/,'🔭'],[/models used/,'🧬'],[/stats vs ml|framework/,'🧭'],[/agent/,'🤖'],[/context engineering/,'🧱'],[/why prosense|exists/,'💼'],[/safe score/,'🛡️'],[/actions/,'🎯'],[/insight/,'✨']];
+  var TI=[[/after-hours/,'🌙'],[/ask prosense|intervention/,'🧭'],[/don't monitor|dont monitor/,'🚨'],[/pulse/,'💓'],[/risk overview|risk register|risk score|scorecard/,'🛡️'],[/deep dive/,'🔍'],[/timeline|trend/,'📈'],[/live risk|signals feeding|key signals|usage signals/,'📡'],[/radar/,'🕸️'],[/pillar scores|pillar/,'🏛️'],[/slack/,'💬'],[/stand-up/,'🗣️'],[/pr review/,'🧑‍💻'],[/team comparison/,'👥'],[/adoption recommend|recommendations/,'💡'],[/ai adoption/,'🤖'],[/tool usage/,'🧰'],[/commits/,'💻'],[/pr response/,'⏱️'],[/simulation|pilot/,'🧪'],[/heatmap/,'🔥'],[/limitation|challenge/,'⚠️'],[/hide expertise/,'🙈'],[/meeting contribution/,'🎤'],[/accepted unchanged/,'📥'],[/psysafe/,'🧠'],[/gap/,'🧩'],[/plain english|layman/,'📖'],[/shap/,'🔬'],[/bert|transformer/,'🧠'],[/registry/,'🗂️'],[/privacy/,'🔒'],[/accurate|precision/,'🎯'],[/psi monitor|monitor/,'📉'],[/retrain/,'🔄'],[/don't monitor|dont monitor/,'🚨'],[/analogy/,'💭'],[/ask prosense|intervention/,'🧭'],[/closed loop/,'♻️'],[/before vs after/,'⚖️'],[/on the ground/,'🏢'],[/vision/,'🔭'],[/models used/,'🧬'],[/stats vs ml|framework/,'🧭'],[/agent/,'🤖'],[/context engineering/,'🧱'],[/why prosense|exists/,'💼'],[/safe score/,'🛡️'],[/actions/,'🎯'],[/insight/,'✨']];
   var LI=[[/after.?hours|night/,'🌙'],[/github/,'💻'],[/\bprs?\b/,'🔎'],[/copilot|\bai\b/,'🤖'],[/scenario/,'🧪'],[/canary/,'🐤'],[/commit/,'💻'],[/response|hours|time/,'⏱️'],[/adoption/,'🤖'],[/review/,'🔎'],[/health/,'🩺'],[/risk|attrition|burnout|critical/,'🚨'],[/delivery/,'📦'],[/candor|meeting|voice|dissent/,'🎤'],[/psysafe|safety/,'🧠'],[/exposure|cost|saved|\$/,'💰'],[/check-in|people|member/,'👥'],[/accuracy|precision|auc|score|model/,'🎯'],[/trust/,'🤝'],[/drift|psi|gap/,'📉'],[/impact|reduction|improve|lift/,'📈']];
   var EM=/\p{Extended_Pictographic}/u, nIcon=0;
   function pick(L,t,d){ t=t.toLowerCase(); for(var i=0;i<L.length;i++) if(L[i][0].test(t)) return L[i][1]; return d; }
