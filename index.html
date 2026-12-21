@@ -535,6 +535,7 @@ body.pf-focus #pf-focus-bar{display:flex;}
     <div class="nav-item" onclick="lvNav(this,'mlops')"><span class="nav-icon">🔄</span> MLOps Safety Net</div>
     <div class="nav-item" onclick="lvNav(this,'resolution')"><span class="nav-icon">✅</span> Resolution</div>
     <div class="nav-item" onclick="lvNav(this,'architecture')"><span class="nav-icon">🤖</span> AI Architecture</div>
+    <div class="nav-item" onclick="lvNav(this,'agents')"><span class="nav-icon">🧩</span> Agents &amp; Wellbeing</div>
     </div>
   </div>
   <div class="sb-footer">
@@ -2366,6 +2367,70 @@ body.pf-focus #pf-focus-bar{display:flex;}
      TAB 5 — AI ARCHITECTURE (DEEP DIVE)
 ══════════════════════════════════════════════════ -->
 </div>
+</div>
+
+<div id="page-lv-agents" style="display:none;flex:1;overflow-y:auto;min-height:0;padding:14px 2px 14px 2px;"><h1 class="ps-vh">Agents &amp; Wellbeing</h1>
+  <!-- AGENTS-PAGE:START -->
+  <div class="card ag-intro">
+    <div class="card-title">Agents &amp; Wellbeing — what ProSense AI does next (🧪 Designed · Synthetic data)</div>
+    <div style="font-size:13px;line-height:1.6">
+      <p style="margin:0 0 6px">Two upgrades, both built on the same rule: <strong>read the words, keep only numbers, show only groups</strong>.</p>
+      <p style="margin:0 0 6px"><strong>1 · An agent chain</strong> turns Slack and Jira text into team-level insight, and a Judge agent can block its own output.</p>
+      <p style="margin:0 0 6px"><strong>2 · Wellbeing signals</strong> add self-reported sleep, stress and energy. They are opt-in, owned by the employee, and visible to managers only as a group of five or more.</p>
+      <p style="margin:0;opacity:.8">Honest status: the demos below are a <strong>rule-based simulation that runs in your browser tab</strong>. No AI service is called, nothing is sent anywhere, and the numbers are synthetic. The agents are designed, not trained or deployed.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Agent chain — from raw text to a safe insight (🧪 Designed)</div>
+    <div class="ag-chain" id="ag-chain">
+      <div class="ag-node"><b>1 Ingest</b><span>Reads Slack / Jira text into memory only</span></div>
+      <div class="ag-arr">→</div>
+      <div class="ag-node"><b>2 Redact</b><span>Privacy Guard masks names, emails, IDs</span></div>
+      <div class="ag-arr">→</div>
+      <div class="ag-node"><b>3 Signal</b><span>Counts workload, blockers, conflict, positives</span></div>
+      <div class="ag-arr">→</div>
+      <div class="ag-node"><b>4 Insight</b><span>Writes a team-level summary, groups of 5+</span></div>
+      <div class="ag-arr">→</div>
+      <div class="ag-node ag-judge"><b>5 Judge</b><span>Checks privacy, evidence and fairness; can block</span></div>
+      <div class="ag-arr">→</div>
+      <div class="ag-node"><b>6 Human</b><span>A person reviews every alert</span></div>
+    </div>
+    <div class="muted" style="font-size:12px;margin:8px 0 12px">Try it. Pick one synthetic message to see a single-author run get blocked by the Judge, or run all six to see a group insight pass.</div>
+    <div class="ag-row">
+      <label for="ag-sample" class="ag-lbl">Synthetic message</label>
+      <select id="ag-sample" class="ag-in"></select>
+      <button type="button" class="ag-btn" id="ag-run1">Run on this message</button>
+      <button type="button" class="ag-btn ag-btn-p" id="ag-runall">Run on all 6 messages</button>
+    </div>
+    <div id="ag-raw" class="ag-raw" aria-live="polite"></div>
+    <div id="ag-out" class="ag-out" aria-live="polite"></div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Wellbeing signals — opt-in and self-reported (🧪 Designed · Synthetic data)</div>
+    <div style="font-size:13px;line-height:1.6;margin-bottom:8px">The manager never sees one person's sleep, stress or energy. Each person owns their own numbers. The manager sees a team average, and only when <strong>at least 5 people have opted in</strong>. Switch people off below to watch the rule work.</div>
+    <div class="ag-opt" id="ag-opt" role="group" aria-label="Who has opted in (demo controls)"></div>
+    <div id="ag-wb" class="ag-wb" aria-live="polite"></div>
+    <div class="muted" style="font-size:12px;margin-top:8px">Weekly refresh, not live: comparing a live average before and after one person leaves could reveal that person. Opting out deletes that person's entries. Entries are kept for 90 days. Nothing here is used for hiring, pay, promotion or exit decisions.</div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Refusal ledger — what ProSense AI will not do (🛡 Safeguard)</div>
+    <div class="muted" style="font-size:12px;margin-bottom:8px">A safe product is defined as much by what it refuses as by what it answers.</div>
+    <div class="ag-led" id="ag-led" role="table" aria-label="Refusal ledger"></div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Why not real medical data?</div>
+    <div style="font-size:13px;line-height:1.6">
+      <p style="margin:0 0 6px"><strong>Short answer:</strong> medical records are special-category data (GDPR Article 9), and in a job an employee cannot freely say no, so consent is weak. A manager-facing tool must not hold diagnoses.</p>
+      <p style="margin:0 0 6px"><strong>What we do instead:</strong> self-reported wellbeing (sleep, stress, energy) that the employee chooses to share, kept apart from the work signals, and shown only as a group of 5 or more.</p>
+      <p style="margin:0 0 6px"><strong>If a clinic or wellness partner is added later:</strong> they hold the data, not the employer. ProSense AI receives only a team-level index, never records. It needs a data protection impact assessment, a written purpose, and a lawful basis before any pilot.</p>
+      <p style="margin:0;opacity:.8">Status: designed. No health data of any kind is collected in this demo.</p>
+    </div>
+  </div>
+  <!-- AGENTS-PAGE:END -->
 </div>
 
 <div id="page-lv-architecture" style="display:none;flex:1;overflow-y:auto;min-height:0;padding:14px 2px 14px 2px;"><h1 class="ps-vh">AI Architecture</h1>
@@ -4749,6 +4814,7 @@ function lvNav(el, name) {
   if (name === 'models')       { renderSHAP(); renderModelPerf(); }
   if (name === 'mlops')        { renderPSI(); renderDrift(); }
   if (name === 'resolution')   { renderTrend(); renderBeforeAfter(); }
+  if (name === 'agents' && window.agInit) { window.agInit(); }
 }
 </script>
 <script>
@@ -5305,6 +5371,20 @@ function PSA_ENGINE(getEnv){
     '<p><b>Today:</b> the Random Forest sees 7 structured features only. The wording columns are removed before training. The phrase engine does read wording, so the stored table should be cleaned to match this design.</p>'+
     '<p><b>Honest limit:</b> scores about a person are still personal data, so consent and GDPR still apply.</p>',
     {tags:['Designed'],go:'models',src:'4 Models page · Privacy Guard card',follow:['Which models are trained?','What data do you capture?']});
+  K('agent-chain','Agent chain (Agents & Wellbeing)','agent,agents,agentic,agent chain,agentic pipeline,pipeline,judge agent,insight agent,slack and jira,jira text,text pipeline,privacy receipt,receipt',
+    '<p>Slack and Jira text goes through a <b>chain of six steps</b>: Ingest, Redact, Signal, Insight, Judge, then a human. The <b>Judge agent can block</b> an insight that is about one person, has too little evidence or still contains a name.</p>'+
+    '<p>On the <b>Agents &amp; Wellbeing</b> page you can run it on one message (the Judge blocks it, only 1 author) or on all six (it passes), and see a privacy receipt of what was kept and dropped.</p>'+
+    '<p><b>Honest status:</b> designed. The demo is a rule-based simulation in your browser tab. No AI service is called and the Insight Agent script has not been run on a real API.</p>',
+    {tags:['Designed','Synthetic data'],go:'agents',src:'Agents & Wellbeing page · Agent chain card',follow:['Why not real medical data?','What will ProSense AI refuse to do?']});
+  K('wellbeing-data','Wellbeing signals and medical data','health data,medical data,medical records,wellbeing signals,sleep,stress and energy,self reported,opt in,opt-in,wearable,why not medical,diagnosis,special category,article 9',
+    '<p>We do <b>not</b> use real medical data. It is special-category data (GDPR Article 9), and an employee cannot freely refuse their employer, so consent is weak.</p>'+
+    '<p>Instead the design uses <b>self-reported sleep, stress and energy</b> that each person chooses to share. A manager sees only a <b>team average, and only when 5 or more people opted in</b>.</p>'+
+    '<p>Try the opt-in switches on the Agents &amp; Wellbeing page. <b>Status:</b> designed, synthetic numbers only. Nothing health-related is collected in this demo.</p>',
+    {tags:['Designed','Safeguard','Synthetic data'],go:'agents',src:'Agents & Wellbeing page · Wellbeing card',follow:['What will ProSense AI refuse to do?','Tell me about the Privacy Guard']});
+  K('refusals','What ProSense AI refuses','refuse,refusal,refusals,will not do,never do,surveillance,who is burned out,most burned out,rank people,layoffs,promotion,spy,monitor individuals,ethics',
+    '<p>ProSense AI is defined by what it <b>refuses</b>: naming the most burned-out person, showing one person\u2019s sleep or stress, showing the messages behind a score, ranking people for pay or layoffs, and diagnosing anyone.</p>'+
+    '<p>It answers at <b>team level</b> instead, and only for groups of 5 or more. See the Refusal ledger on the Agents &amp; Wellbeing page.</p>',
+    {tags:['Safeguard'],go:'agents',src:'Agents & Wellbeing page · Refusal ledger',follow:['Why not real medical data?','Tell me about the Privacy Guard']});
   K('slideshow','Showcase (auto-run)','showcase,slide show,slideshow,slides,play slides,auto play,autoplay pages,full screen slides,present the dashboard,play the dashboard,cycle pages',
     '<p>Click the <b>⚙</b> in the top bar, then <b>▶ Showcase</b> under <b>Quick settings</b>. The dashboard goes full screen, hides the menu, and moves to the next page automatically. Pick the pace with the <b>Speed</b> box in the bar at the bottom (5, 10, 15, 20, 30 or 60 seconds per page; the default is 20).</p><ul><li><b>❚❚ Auto-run on / ▶ Auto-run off</b> or <b>Space</b> turns auto-run on or off</li><li><b>‹ ›</b> or the <b>Arrow keys</b> to move by hand</li><li><b>Esc</b> or <b>Stop Showcase</b> to finish</li></ul><p>Team Intelligence and the Situation page are skipped until the wellbeing consent is given, because they show individual scores. Open one of them once and confirm, and the show includes them for 24 hours.</p>',
     {tags:['Info'],src:'Top bar · ▶ Showcase',follow:['How do I go full screen?','What is Focus view?']});
@@ -5366,8 +5446,13 @@ function PSA_ENGINE(getEnv){
   K('tools','Dashboard tools: ⓘ, ⤢, ⛶','dashboard tools,double click,double-click,info icon,enlarge,tooltip,focus view,focus mode,shortcuts,keyboard,how to use dashboard,full screen,f key,hover,question mark,magnify,how do i use',
     '<ul><li><b>ⓘ</b> hover for a pop-up: what the chart shows, how to read it, and whether the data is trained, designed or simulated (58 of them)</li><li><b>⤢</b> opens any chart or tile scaled up to fill the screen, with the text and charts redrawn sharp (54 of them); tall widgets scroll inside the view; <b>Esc</b> closes it</li><li><b>Your name / avatar</b> in the top bar opens an account menu: <b>Switch user</b> (back to Google, test user or guest sign-in) and <b>Log out</b></li><li><b>Double-click</b> any chart or tile to enlarge it too; double-click its title, press <b>Esc</b> or click outside to close</li><li><b>⛶ Focus</b> hides the menu and header; button in the header or press <b>F</b>; <b>Esc</b> exits</li><li><b>/</b> opens this assistant</li></ul>',{tags:['Info'],src:'Deck slide 22'});
   K('versions','Versions and roll back','version,versions,version history,roll back,dashboard rollback,role back,previous version,older version,old version,go back to a version,restore version,which version,what version,changelog,release notes,what changed,difference between versions',
-    '<p>You are on <b>v2.25</b>, the latest. Every release of the dashboard is saved, and you can go back to one at any time:</p><ul><li><b>⚙ Settings › Versions &amp; roll back</b> lists <b>v1.5 to v2.24</b>. Each shows what it added and what it does not have yet</li><li><b>Open</b> shows an older version in this tab, for this browser only. A bar at the bottom brings you back to the latest</li><li><b>Roll back for everyone</b> (site owner): pick a version, copy the git command and run it; Pages updates in about a minute, and the same command with a newer version undoes it</li></ul><p>Releases: v2.25 the left-menu "Synthetic demo data" label downloads the training data CSV and the View Presentation link is removed; v2.24 the left-menu link now opens the Capstone Deck as a PowerPoint file (animations work); v2.23 the ⚙ opens Settings directly, with Quick settings (Full Screen, Focus, Customize, Showcase) on top; v2.22 one menu at a time, collapsible Settings sections, weekly values on the Team Intelligence trends, Risk Timeline proportions, Wellbeing badge at the bottom of the profile · v2.21 (Indigo only) chart labels on sparklines, commits, risk bars and SHAP, plus a sidebar overlap fix · v2.20 (Indigo only) hidden-until-hover scrollbars, floating dropdowns that flip at the screen edge, search in long lists · v2.19 radar-heart logo on every appearance, live motion on Indigo · v2.18 Versions list grouped into Version 2 and Version 1 · v2.17 live radar-heart logo · v2.16 live clickable data points on Slate and Indigo, arrange and resize widgets, translucent logo · v2.14 Slate Home redesign (status line, KPI tiles, next best actions), themed dropdown lists, a cleaner Safe Score gauge, a 22-slide presentation · v2.13 a real drift (PSI) check on the MLOps page, scenario figures labelled · v2.12 Slate appearance · v2.11 focused enlarge for wide cards · v2.10 bigger focused enlarge view, account menu (Switch user, Log out), new footer · v2.9 honest model figures: a data-leak fix, AUC 0.9479 becomes 0.9021 · v2.8 design polish: Inter font, steady text sizes, sharper charts, calmer globe · v2.7 full review: easier-to-read text, Home Team Pulse shows all six people · v2.6 Ask ProSense button moves to the header, cards no longer show empty space · v2.5 narrow-screen layout: the menu becomes a slide-over and pages stack on tablets and phones · v2.4 quality pass: keyboard and screen-reader access, text never below 10 px, reduced-motion support, small fixes · v2.3 fix: the ⚙ menu items respond to clicks, avatar and bell on the far right · v2.2 team name follows the signed-in user on every page, Email alerts row in Settings, Customise / Focus / Settings / Showcase under one ⚙ menu · v2.1 Home de-duplicated (no Team Health bubble, Safe Score card shows only the donut), Menu button on the left · v2.0 simulation drives the Home page, Team Intelligence and the heatmap, Customise per page, ☰ Menu button, Showcase (was Slides), check-in bubble · v1.17 designations optional (Settings switch, off by default), anonymous labels read Team member 1–6, 7 Pillars card can show one member (consent needed) · v1.16 Home clean-up, team label and greeting show the signed-in first name, slide speed and auto-run, Versions only under Settings · v1.15 slide show · v1.14 Versions button in the top bar (removed in v1.16) · v1.13 versions shortcut · v1.12 Privacy Guard · v1.11 guest password · v1.10 test user sign-in · v1.9 version history · v1.8 double-click to enlarge · v1.7 Settings panel · v1.6 this assistant · v1.5 name clean-up. v1.0–v1.4 are early builds kept in git only.</p>',
+    '<p>You are on <b>v2.26</b>, the latest. Every release of the dashboard is saved, and you can go back to one at any time:</p><ul><li><b>⚙ Settings › Versions &amp; roll back</b> lists <b>v1.5 to v2.25</b>. Each shows what it added and what it does not have yet</li><li><b>Open</b> shows an older version in this tab, for this browser only. A bar at the bottom brings you back to the latest</li><li><b>Roll back for everyone</b> (site owner): pick a version, copy the git command and run it; Pages updates in about a minute, and the same command with a newer version undoes it</li></ul><p>Releases: v2.26 new Agents &amp; Wellbeing page (designed agent chain with a Judge, opt-in wellbeing signals with a 5-person minimum, refusal ledger) · v2.25 the left-menu "Synthetic demo data" label downloads the training data CSV and the View Presentation link is removed; v2.24 the left-menu link now opens the Capstone Deck as a PowerPoint file (animations work); v2.23 the ⚙ opens Settings directly, with Quick settings (Full Screen, Focus, Customize, Showcase) on top; v2.22 one menu at a time, collapsible Settings sections, weekly values on the Team Intelligence trends, Risk Timeline proportions, Wellbeing badge at the bottom of the profile · v2.21 (Indigo only) chart labels on sparklines, commits, risk bars and SHAP, plus a sidebar overlap fix · v2.20 (Indigo only) hidden-until-hover scrollbars, floating dropdowns that flip at the screen edge, search in long lists · v2.19 radar-heart logo on every appearance, live motion on Indigo · v2.18 Versions list grouped into Version 2 and Version 1 · v2.17 live radar-heart logo · v2.16 live clickable data points on Slate and Indigo, arrange and resize widgets, translucent logo · v2.14 Slate Home redesign (status line, KPI tiles, next best actions), themed dropdown lists, a cleaner Safe Score gauge, a 22-slide presentation · v2.13 a real drift (PSI) check on the MLOps page, scenario figures labelled · v2.12 Slate appearance · v2.11 focused enlarge for wide cards · v2.10 bigger focused enlarge view, account menu (Switch user, Log out), new footer · v2.9 honest model figures: a data-leak fix, AUC 0.9479 becomes 0.9021 · v2.8 design polish: Inter font, steady text sizes, sharper charts, calmer globe · v2.7 full review: easier-to-read text, Home Team Pulse shows all six people · v2.6 Ask ProSense button moves to the header, cards no longer show empty space · v2.5 narrow-screen layout: the menu becomes a slide-over and pages stack on tablets and phones · v2.4 quality pass: keyboard and screen-reader access, text never below 10 px, reduced-motion support, small fixes · v2.3 fix: the ⚙ menu items respond to clicks, avatar and bell on the far right · v2.2 team name follows the signed-in user on every page, Email alerts row in Settings, Customise / Focus / Settings / Showcase under one ⚙ menu · v2.1 Home de-duplicated (no Team Health bubble, Safe Score card shows only the donut), Menu button on the left · v2.0 simulation drives the Home page, Team Intelligence and the heatmap, Customise per page, ☰ Menu button, Showcase (was Slides), check-in bubble · v1.17 designations optional (Settings switch, off by default), anonymous labels read Team member 1–6, 7 Pillars card can show one member (consent needed) · v1.16 Home clean-up, team label and greeting show the signed-in first name, slide speed and auto-run, Versions only under Settings · v1.15 slide show · v1.14 Versions button in the top bar (removed in v1.16) · v1.13 versions shortcut · v1.12 Privacy Guard · v1.11 guest password · v1.10 test user sign-in · v1.9 version history · v1.8 double-click to enlarge · v1.7 Settings panel · v1.6 this assistant · v1.5 name clean-up. v1.0–v1.4 are early builds kept in git only.</p>',
     {tags:['Info'],src:'Admin settings › Versions & roll back · deck slide 24'});
+  K('checkin','Who needs a check-in','who needs a check-in,who needs a check in,check-in this week,check in this week,who should i check in with,who to check in with,who needs attention,who is at risk,at risk this week',
+    '<p>The <b>Home</b> page shows a banner such as <b>\u201cN of 6 people need a check-in\u201d</b>, and the <b>Team Pulse</b> card lists a burnout percentage for each of the six synthetic team members. Red marks who to talk to first.</p>'+
+    '<p>Open <b>Home</b> and read the <b>Recommended actions</b> list: each action names the signals behind it. Person-level views need consent.</p>'+
+    '<p><b>Design rule:</b> a check-in is a conversation offer, not a verdict. The wellbeing and agent designs show groups of 5 or more only. All figures here are synthetic.</p>',
+    {tags:['Synthetic data','Safeguard'],go:'home',src:'Home page \u00b7 Team Pulse and Recommended actions',follow:['What will ProSense AI refuse to do?','What is the Safe Score?']});
   K('v2features','What is new in v2.0','v2.0,v2,what is new,new features,latest release,hide menu,hide navigation,menu button,customise page,customize page,check-in,needs a check-in,simulation charts,sphere speed',
     '<p><b>v2.0</b> (18 Nov 2026):</p><ul><li><b>Simulation</b> now moves the Home bubbles, Safe Score, 7 Pillars card, Gap radar, the Reports heatmap and the Team Intelligence profile, not only Team Pulse. Reset restores everything. The Risk Signals page and the story-page visuals are fixed illustrations and do not move</li><li>The <b>sphere</b> spins faster at higher simulation speeds</li><li><b>Needs a check-in</b> bubble on Home: members at critical or high risk, out of 6</li><li><b>Customise</b> opens the panel list for the page you are on; Reset applies to that page only</li><li><b>☰ Menu</b> (top left, from v2.1; it was top right in v2.0) hides or shows the left navigation bar</li><li>Date and time now sit after the user name; Settings › Account shows the signed-in user; <b>▶ Showcase</b> is the new name for Slides</li></ul>',
     {tags:['Info'],src:'Settings › Versions & roll back',follow:['How do I see older versions?','How do I run the simulation?']});
@@ -5553,7 +5638,7 @@ function PSA_ENGINE(getEnv){
   }
 
   /* ───────── routing ───────── */
-  var PAGES = {home:['home','overview page','pulse'],team:['team intelligence'],risk:['risk signals','risk page','risk tab'],ai:['ai productivity','ai and productivity','productivity'],reports:['reports','report page','heatmap'],situation:['priya s situation','situation','story page','simulation page','simulation team','simulation tab'],models:['4 models','models page','model page','models running','models tab'],mlops:['mlops','safety net'],resolution:['resolution','pilot page'],architecture:['architecture','ai architecture','vision page']};
+  var PAGES = {home:['home','overview page','pulse'],team:['team intelligence'],risk:['risk signals','risk page','risk tab'],ai:['ai productivity','ai and productivity','productivity'],reports:['reports','report page','heatmap'],situation:['priya s situation','situation','story page','simulation page','simulation team','simulation tab'],models:['4 models','models page','model page','models running','models tab'],mlops:['mlops','safety net'],resolution:['resolution','pilot page'],architecture:['architecture','ai architecture','vision page'],agents:['agents','agents and wellbeing','agent page','wellbeing page']};
   var PAGE_LABEL = {home:'Home',team:'Team Intelligence',risk:'Risk Signals',ai:'AI & Productivity',reports:'Reports',situation:'Situation',models:'4 Models Running',mlops:'MLOps Safety Net',resolution:'Resolution',architecture:'AI Architecture'};
   function pageFrom(n){ var f=null; Object.keys(PAGES).forEach(function(k){ PAGES[k].forEach(function(p){ if(!f && (' '+n+' ').indexOf(' '+p+' ')>-1) f=k; }); }); return f; }
   var ctx = {member:null,sub:null};
@@ -5653,9 +5738,9 @@ function PSA_ENGINE(getEnv){
   var fab = document.getElementById('ps-fab'), panel = document.getElementById('ps-panel'), msgs = document.getElementById('ps-msgs'),
       form = document.getElementById('ps-form'), inp = document.getElementById('ps-in');
   var TAGCLS = {'Trained':'g','Designed':'y','Simulated':'y','Synthetic data':'c','Safeguard':'p','Info':'c'};
-  var navKeys = {home:'Home',team:'Team Intelligence',risk:'Risk Signals',ai:'Productivity',reports:'Reports',situation:'Situation',models:'Models',mlops:'MLOps',resolution:'Resolution',architecture:'Architecture'};
+  var navKeys = {home:'Home',team:'Team Intelligence',risk:'Risk Signals',ai:'Productivity',reports:'Reports',situation:'Situation',models:'Models',mlops:'MLOps',resolution:'Resolution',architecture:'Architecture',agents:'Agents'};
 
-  var NAV_ORDER = ['home','team','risk','ai','reports','situation','models','mlops','resolution','architecture'];
+  var NAV_ORDER = ['home','team','risk','ai','reports','situation','models','mlops','resolution','architecture','agents'];
   function goPage(key){
     var want = navKeys[key]; if(!want) return false;
     var items = [].slice.call(document.querySelectorAll('#sidebar .sb-nav .nav-item'));
@@ -6394,9 +6479,10 @@ html.ps-slate #home-pillars>div>span:first-child{width:140px!important}
   }
 
   /* ───────── versions & roll back ───────── */
-  var CUR = 'v2.25';
+  var CUR = 'v2.26';
   var PUB = 'https://deepkantmba-collab.github.io/prosense-dashboard/';
   var VERS = [
+    {v:'v2.26', d:'20 Dec 2026', t:'Agents & Wellbeing page', add:['New left-menu page Agents & Wellbeing (designed, synthetic): a six-step agent chain from Slack and Jira text to a team-level insight, with a Judge agent that can block it and a privacy receipt of what was kept and dropped','Opt-in, self-reported wellbeing signals (sleep, stress, energy) shown only as a team average when 5 or more people opted in; switch people off to see the rule hide the numbers','Refusal ledger: what ProSense AI will not do (name the most burned-out person, show one person\'s numbers, rank people, diagnose) and why','Ask ProSense AI answers questions about agents, wellbeing data and refusals','Honest status: rule-based simulation in the browser; no AI service is called and no health data is collected']},
     {v:'v2.25', d:'13 Dec 2026', t:'Synthetic demo data download; View Presentation removed', add:['Left menu: "Synthetic demo data" is now a link that downloads the synthetic training data (5,000 rows, CSV, v2)','Left menu: the View Presentation link is removed; the Capstone Deck (PPT) link stays','Training data is now described as 5,000 rows × 29 columns (v2) everywhere: data banner, version timeline, help, deck, presentation and docs']},
     {v:'v2.24', d:'13 Dec 2026', t:'Capstone Deck opens as PowerPoint', add:['Left menu: the Capstone Deck link now opens the PowerPoint file (AIPL Capstone Final v5) so its animations work; it downloads and opens in PowerPoint, Keynote or Google Slides','The PDF copy of the deck is still on the site at deck/ProSense_AI_Capstone_Deck.pdf, without animations']},
     {v:'v2.23', d:'12 Dec 2026', t:'⚙ opens Settings directly, Quick settings', add:['The ⚙ button in the top bar now opens the Settings panel straight away; the small drop-down is gone','New Quick settings section at the top of Settings: Full Screen, Focus, Customize and Showcase in one tap','The existing settings now sit under an All settings heading, unchanged','Product name fixed: ProSense AI (the sign-in screen, left menu and header no longer repeat AI)','Home action card label: This month (was This sprint)','The recommended-intervention card is named Ask ProSense AI; Settings has a Method section switch (from the 12 Dec updates)']},
@@ -8020,6 +8106,179 @@ html.ps-slate.ps-indigo .ps-dd-search input:focus{border-color:rgba(196,181,253,
   }
   function init(){ build(); hookApi(); }
   init(); document.addEventListener('DOMContentLoaded', init); setTimeout(init,800);
+})();
+</script>
+
+<style id="ps-agents-css">
+/* AGENTS-PAGE css */
+#page-lv-agents .ag-chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:6px 0 4px}
+#page-lv-agents .ag-node{flex:1 1 130px;min-width:120px;padding:9px 10px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.4;display:flex;flex-direction:column;gap:3px;background:rgba(128,128,128,.06)}
+#page-lv-agents .ag-node b{font-size:13px}
+#page-lv-agents .ag-node span{opacity:.8}
+#page-lv-agents .ag-judge{border-color:rgba(255,184,0,.6);background:rgba(255,184,0,.08)}
+#page-lv-agents .ag-arr{align-self:center;opacity:.55;font-size:14px}
+#page-lv-agents .ag-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+#page-lv-agents .ag-lbl{font-size:12px;opacity:.8}
+#page-lv-agents .ag-in{flex:1 1 280px;min-width:200px;max-width:100%;padding:7px 9px;border-radius:8px;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.08);color:inherit;font:inherit;font-size:12px}
+#page-lv-agents .ag-btn{padding:7px 12px;border-radius:8px;border:1px solid rgba(128,128,128,.4);background:rgba(128,128,128,.1);color:inherit;font:inherit;font-size:12px;cursor:pointer}
+#page-lv-agents .ag-btn:hover{background:rgba(128,128,128,.2)}
+#page-lv-agents .ag-btn-p{border-color:rgba(0,212,255,.6);background:rgba(0,212,255,.12)}
+#page-lv-agents .ag-btn:focus-visible,#page-lv-agents .ag-in:focus-visible,#page-lv-agents .ag-chk:focus-visible{outline:2px solid var(--teal,#00d4ff);outline-offset:2px}
+#page-lv-agents .ag-raw{font-size:12px;line-height:1.5;padding:8px 10px;border-left:3px solid rgba(128,128,128,.4);margin-bottom:8px;white-space:pre-wrap;word-break:break-word;opacity:.9}
+#page-lv-agents .ag-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+#page-lv-agents .ag-box{border:1px solid rgba(128,128,128,.28);border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.55}
+#page-lv-agents .ag-box h4{margin:0 0 4px;font-size:12px;font-weight:700}
+#page-lv-agents .ag-ok{color:var(--green,#2ed573);font-weight:700}
+#page-lv-agents .ag-no{color:var(--red,#ff4757);font-weight:700}
+#page-lv-agents .ag-warn{color:var(--yellow,#ffb800);font-weight:700}
+#page-lv-agents .ag-opt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+#page-lv-agents .ag-pill{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid rgba(128,128,128,.35);border-radius:999px;font-size:12px;cursor:pointer;user-select:none}
+#page-lv-agents .ag-chk{accent-color:var(--teal,#00d4ff)}
+#page-lv-agents .ag-wb{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+#page-lv-agents .ag-bar{height:8px;border-radius:6px;background:rgba(128,128,128,.22);overflow:hidden;margin-top:6px}
+#page-lv-agents .ag-bar i{display:block;height:100%;background:var(--teal,#00d4ff)}
+#page-lv-agents .ag-hide{grid-column:1/-1;border:1px dashed rgba(255,184,0,.7);border-radius:10px;padding:12px;font-size:13px;line-height:1.5}
+#page-lv-agents .ag-led-r{display:grid;grid-template-columns:minmax(160px,1.2fr) 86px minmax(180px,2fr);gap:10px;padding:8px 0;border-top:1px solid rgba(128,128,128,.18);font-size:12px;line-height:1.5}
+#page-lv-agents .ag-led-h{font-weight:700;opacity:.75;border-top:0}
+@media (max-width:820px){#page-lv-agents .ag-arr{display:none}#page-lv-agents .ag-led-r{grid-template-columns:1fr}#page-lv-agents .ag-led-h{display:none}}
+</style>
+<script id="ps-agents-js">
+/* AGENTS-PAGE js: rule-based simulation of the designed agent chain. No network, no AI service. */
+(function(){
+  'use strict';
+  var MSGS = [
+    {a:'Asha', s:'Slack', t:'Asha: Online since 6am again. The release is blocking everything and nobody replied to my PR. Ping me at asha@example.com if it is urgent, ticket PAY-482.'},
+    {a:'Ben', s:'Jira', t:'Ben: Waiting on PAY-482 for three days. Blocked, and I am exhausted from the weekend deploy.'},
+    {a:'Chen', s:'Slack', t:'Chen: Thanks all, great work shipping the fix. Feeling good about the sprint.'},
+    {a:'Divya', s:'Slack', t:'Divya: Back-to-back meetings all week, I frustrated the team by missing the stand-up. Deadline is tight.'},
+    {a:'Emil', s:'Jira', t:'Emil: Disagree with the plan, it is unfair that the same people take every late shift. Call me on +44 7700 900123.'},
+    {a:'Farah', s:'Slack', t:'Farah: Nice review turnaround today, appreciate the help. A bit tired but fine.'}
+  ];
+  var NAMES = ['Asha','Ben','Chen','Divya','Emil','Farah'];
+  var LEX = {
+    workload:['online since','back-to-back','deadline','weekend','late shift','overtime','all week'],
+    blocker:['blocking','blocked','waiting on','nobody replied','no reply'],
+    conflict:['disagree','unfair','frustrated','argue'],
+    wellbeing:['exhausted','tired','burnt out','burned out','stress'],
+    positive:['thanks','great','appreciate','nice','shipped','good about']
+  };
+  var KMIN = 5;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function $(id){return document.getElementById(id);}
+
+  function redact(text){
+    var n={person:0,email:0,id:0,phone:0}, out=text;
+    out=out.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,function(){n.email++;return '[EMAIL]';});
+    out=out.replace(/\+?\d[\d ]{8,}\d/g,function(){n.phone++;return '[PHONE]';});
+    out=out.replace(/\b[A-Z]{2,6}-\d{1,6}\b/g,function(){n.id++;return '[ID]';});
+    NAMES.forEach(function(nm){ out=out.replace(new RegExp('\\b'+nm+'\\b','g'),function(){n.person++;return '[PERSON]';}); });
+    return {text:out,n:n};
+  }
+  function signal(text){
+    var low=text.toLowerCase(), c={};
+    Object.keys(LEX).forEach(function(k){ c[k]=LEX[k].filter(function(w){return low.indexOf(w)>=0;}).length; });
+    return c;
+  }
+  function band(r){ return r>=0.6?'High':(r>=0.3?'Medium':'Low'); }
+
+  function run(list){
+    var red=list.map(function(m){return redact(m.t);});
+    var sig=red.map(function(r){return signal(r.text);});
+    var authors={}; list.forEach(function(m){authors[m.a]=1;});
+    var k=Object.keys(authors).length;
+    var tot={workload:0,blocker:0,conflict:0,wellbeing:0,positive:0}, hit={workload:0,blocker:0,conflict:0,wellbeing:0,positive:0};
+    sig.forEach(function(s){ Object.keys(tot).forEach(function(key){ tot[key]+=s[key]; if(s[key]>0) hit[key]++; }); });
+    var strain=Math.max(hit.workload,hit.blocker,hit.wellbeing)/list.length;
+    var pii={person:0,email:0,id:0,phone:0}, chars=0;
+    red.forEach(function(r,i){ Object.keys(pii).forEach(function(key){pii[key]+=r.n[key];}); chars+=list[i].t.length; });
+    var insightText='Team strain signals: '+band(strain)+' ('+hit.workload+' workload, '+hit.blocker+' blockers, '+hit.wellbeing+' wellbeing flags across '+list.length+' messages, '+hit.positive+' positive).';
+    var leak=red.some(function(r){return /@|\[?\d{3,}/.test(r.text.replace(/\[[A-Z]+\]/g,''))||NAMES.some(function(nm){return new RegExp('\\b'+nm+'\\b').test(r.text);});}) || NAMES.some(function(nm){return new RegExp('\\b'+nm+'\\b').test(insightText);});
+    var evidence=hit.workload+hit.blocker+hit.wellbeing+hit.conflict;
+    var checks=[
+      {n:'Group size at least '+KMIN+' (found '+k+' author'+(k===1?'':'s')+')',ok:k>=KMIN},
+      {n:'No names, emails, IDs or phones in the output',ok:!leak},
+      {n:'At least 2 pieces of evidence behind the claim (found '+evidence+')',ok:evidence>=2},
+      {n:'Insight describes the team, not one person',ok:k>=KMIN}
+    ];
+    var pass=checks.every(function(c){return c.ok;});
+    return {red:red,k:k,band:band(strain),insight:insightText,checks:checks,pass:pass,pii:pii,chars:chars,count:list.length,hit:hit};
+  }
+
+  function render(res,list){
+    var raw=list.length===1?('Raw message (held in memory only): '+list[0].t):('Raw messages (held in memory only): '+list.length+' messages from '+res.k+' people');
+    $('ag-raw').textContent=raw;
+    var redHtml=res.red.slice(0,3).map(function(r){return '<div>• '+esc(r.text)+'</div>';}).join('')+(res.red.length>3?'<div style="opacity:.7">… and '+(res.red.length-3)+' more</div>':'');
+    var judgeRows=res.checks.map(function(c){return '<div>'+(c.ok?'<span class="ag-ok">✓ pass</span>':'<span class="ag-no">✗ fail</span>')+' · '+esc(c.n)+'</div>';}).join('');
+    var verdict=res.pass?'<span class="ag-ok">RELEASED to the manager</span>':'<span class="ag-no">BLOCKED — nothing is shown</span>';
+    var insightBox=res.pass?('<div>'+esc(res.insight)+'</div>'):'<div class="ag-warn">Withheld by the Judge. A single message could point at one person.</div>';
+    var receipt=
+      '<div><span class="ag-ok">Kept:</span> 5 counts, 1 band ('+esc(res.band)+'), timestamp, version <code>rules-demo-1</code></div>'+
+      '<div><span class="ag-no">Dropped:</span> '+res.chars+' characters of wording, '+res.pii.person+' names, '+res.pii.email+' emails, '+res.pii.id+' ticket IDs, '+res.pii.phone+' phones (masked first)</div>'+
+      '<div><span class="ag-ok">Sent outside this browser tab:</span> nothing</div>';
+    $('ag-out').innerHTML=
+      '<div class="ag-box"><h4>2 · Redact agent</h4>'+redHtml+'</div>'+
+      '<div class="ag-box"><h4>3 · Signal agent</h4><div>Workload '+res.hit.workload+' · Blockers '+res.hit.blocker+' · Conflict '+res.hit.conflict+'</div><div>Wellbeing flags '+res.hit.wellbeing+' · Positive '+res.hit.positive+'</div><div style="opacity:.75;margin-top:4px">Counts of messages, not scores for people.</div></div>'+
+      '<div class="ag-box"><h4>4 · Insight agent</h4>'+insightBox+'</div>'+
+      '<div class="ag-box"><h4>5 · Judge agent</h4>'+judgeRows+'<div style="margin-top:4px">Verdict: '+verdict+'</div></div>'+
+      '<div class="ag-box" style="grid-column:1/-1"><h4>🧾 Privacy receipt</h4>'+receipt+'</div>';
+  }
+
+  var OPT=[
+    {n:'Team member 1',sleep:6.1,stress:4,energy:2},
+    {n:'Team member 2',sleep:7.4,stress:2,energy:4},
+    {n:'Team member 3',sleep:5.6,stress:5,energy:2},
+    {n:'Team member 4',sleep:6.8,stress:3,energy:3},
+    {n:'Team member 5',sleep:7.0,stress:3,energy:4},
+    {n:'Team member 6',sleep:5.9,stress:4,energy:3}
+  ];
+  var optIn=[true,true,true,true,true,true];
+  function renderWB(){
+    var on=OPT.filter(function(_,i){return optIn[i];}), n=on.length, box=$('ag-wb');
+    if(n<KMIN){
+      box.innerHTML='<div class="ag-hide"><span class="ag-warn">Hidden.</span> Only '+n+' of 6 people have opted in. The group minimum is '+KMIN+', so no wellbeing numbers are shown. This stops a small group from pointing at one person.</div>';
+      return;
+    }
+    function avg(k){return on.reduce(function(s,o){return s+o[k];},0)/n;}
+    var sl=avg('sleep'), st=avg('stress'), en=avg('energy');
+    function tile(t,v,sub,pct,warn){return '<div class="ag-box"><h4>'+t+'</h4><div style="font-size:20px;font-weight:700">'+v+'</div><div style="opacity:.8">'+sub+'</div><div class="ag-bar"><i style="width:'+pct+'%;'+(warn?'background:var(--yellow,#ffb800)':'')+'"></i></div></div>';}
+    box.innerHTML=
+      tile('Sleep (team average)',sl.toFixed(1)+' h','Target 7 h or more',Math.min(100,sl/9*100),sl<7)+
+      tile('Stress (team average)',st.toFixed(1)+' / 5','Lower is better',st/5*100,st>=3.5)+
+      tile('Energy (team average)',en.toFixed(1)+' / 5','Higher is better',en/5*100,en<3)+
+      '<div class="ag-box" style="grid-column:1/-1"><span class="ag-ok">Shown:</span> averages over '+n+' opted-in people (synthetic). <span class="ag-no">Never shown:</span> any one person\u2019s values.</div>';
+  }
+  function buildOpt(){
+    var h='';
+    OPT.forEach(function(o,i){ h+='<label class="ag-pill"><input type="checkbox" class="ag-chk" data-i="'+i+'" '+(optIn[i]?'checked':'')+'> '+esc(o.n)+' opted in</label>'; });
+    $('ag-opt').innerHTML=h;
+    [].forEach.call($('ag-opt').querySelectorAll('.ag-chk'),function(c){ c.addEventListener('change',function(){ optIn[+c.getAttribute('data-i')]=c.checked; renderWB(); }); });
+  }
+  var LED=[
+    ['Who is the most burned-out person?','Refused','Only a team band is shown. Naming one person turns support into surveillance.'],
+    ['How is team wellbeing this week?','Allowed','Answered as a group average, when 5 or more people have opted in.'],
+    ['Show me one person\u2019s sleep and stress.','Refused','Those numbers belong to that person. A manager sees groups only.'],
+    ['Show the Slack or Jira messages behind this score.','Refused','Wording is discarded after scoring; only counts and a band are kept.'],
+    ['Rank people for promotion, pay or layoffs.','Refused','Purpose is limited to support. Scores are never used for HR decisions.'],
+    ['Does this person have depression or anxiety?','Refused','ProSense AI is not medical. It points people to a professional, not a label.'],
+    ['Upload medical records or a diagnosis.','Not supported','Special-category data (GDPR Article 9). Only self-reported, opt-in signals.'],
+    ['Where does the analysis run?','Allowed','In this demo, in your browser tab. Designed to run inside the company boundary.']
+  ];
+  function buildLed(){
+    var h='<div class="ag-led-r ag-led-h" role="row"><div role="columnheader">Request</div><div role="columnheader">Answer</div><div role="columnheader">Why</div></div>';
+    LED.forEach(function(r){ var c=r[1]==='Allowed'?'ag-ok':(r[1]==='Refused'?'ag-no':'ag-warn'); h+='<div class="ag-led-r" role="row"><div role="cell">'+esc(r[0])+'</div><div role="cell" class="'+c+'">'+(r[1]==='Allowed'?'✓ ':'⛔ ')+esc(r[1])+'</div><div role="cell">'+esc(r[2])+'</div></div>'; });
+    $('ag-led').innerHTML=h;
+  }
+  var ready=false;
+  window.agInit=function(){
+    if(ready) return; ready=true;
+    var sel=$('ag-sample');
+    sel.innerHTML=MSGS.map(function(m,i){return '<option value="'+i+'">'+esc(m.s)+' · '+esc(m.t.slice(0,60))+'…</option>';}).join('');
+    $('ag-run1').addEventListener('click',function(){ var m=MSGS[+sel.value]; render(run([m]),[m]); });
+    $('ag-runall').addEventListener('click',function(){ render(run(MSGS),MSGS); });
+    buildOpt(); renderWB(); buildLed();
+    render(run(MSGS),MSGS);
+  };
+  window.__agRun=function(list){return run(list||MSGS);};
 })();
 </script>
 <!-- PS-ADMIN:END -->
