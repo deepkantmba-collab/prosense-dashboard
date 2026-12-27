@@ -536,6 +536,7 @@ body.pf-focus #pf-focus-bar{display:flex;}
     <div class="nav-item" onclick="lvNav(this,'resolution')"><span class="nav-icon">✅</span> Resolution</div>
     <div class="nav-item" onclick="lvNav(this,'architecture')"><span class="nav-icon">🤖</span> AI Architecture</div>
     <div class="nav-item" onclick="lvNav(this,'agents')"><span class="nav-icon">🧩</span> Agents &amp; Wellbeing</div>
+    <div class="nav-item" onclick="lvNav(this,'feedback')"><span class="nav-icon">🔁</span> Feedback &amp; Retraining</div>
     </div>
   </div>
   <div class="sb-footer">
@@ -2431,6 +2432,63 @@ body.pf-focus #pf-focus-bar{display:flex;}
     </div>
   </div>
   <!-- AGENTS-PAGE:END -->
+</div>
+
+<div id="page-lv-feedback" style="display:none;flex:1;overflow-y:auto;min-height:0;padding:14px 2px 14px 2px;"><h1 class="ps-vh">Feedback &amp; Retraining</h1>
+  <!-- FEEDBACK-PAGE:START -->
+  <div class="card fb-intro">
+    <div class="card-title">Feedback &amp; Retraining — how people correct the AI (🧪 Designed · Synthetic data)</div>
+    <div style="font-size:13px;line-height:1.6">
+      <p style="margin:0 0 6px">Every AI alert is a <strong>suggestion</strong>. A person accepts it or overrides it, and each override is a lesson for the next model.</p>
+      <p style="margin:0 0 6px"><strong>The model does not train in real time.</strong> Feedback is logged, reviewed, collected into a labelled set, and used to train a <em>challenger</em> on a schedule. The challenger replaces the live model only if it passes every gate.</p>
+      <p style="margin:0;opacity:.8">Honest status: the demos below are a <strong>rule-based simulation in your browser tab</strong>. No model is retrained, nothing is stored or sent anywhere, and the numbers are synthetic or illustrative.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">The loop — eight steps (🧪 Designed)</div>
+    <div class="fb-chain">
+      <div class="fb-node"><b>1 AI output</b><span>Alert with a score and a reason</span></div><div class="fb-arr">→</div>
+      <div class="fb-node"><b>2 Human decision</b><span>Accept, override or edit, plus a reason</span></div><div class="fb-arr">→</div>
+      <div class="fb-node"><b>3 Feedback log</b><span>Metadata only: no message text</span></div><div class="fb-arr">→</div>
+      <div class="fb-node fb-gate"><b>4 Review</b><span>A second person confirms each override</span></div><div class="fb-arr">→</div>
+      <div class="fb-node"><b>5 Labelled set</b><span>Confirmed labels join the training data</span></div><div class="fb-arr">→</div>
+      <div class="fb-node"><b>6 Challenger</b><span>Trained on a schedule, never live</span></div><div class="fb-arr">→</div>
+      <div class="fb-node fb-gate"><b>7 Gate</b><span>Accuracy, fairness, drift, privacy</span></div><div class="fb-arr">→</div>
+      <div class="fb-node"><b>8 Promote or roll back</b><span>Every version kept; one click back</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Steps 1–2 · Human decisions on AI alerts (🧪 Synthetic)</div>
+    <div class="muted" style="font-size:12px;margin-bottom:8px">Six synthetic alerts at team level. Accept or override each one. An override needs a reason.</div>
+    <div id="fb-alerts" class="fb-alerts"></div>
+    <div id="fb-stats" class="fb-stats" aria-live="polite"></div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Step 4 · Review queue — overrides are not trusted until confirmed (🛡 Safeguard)</div>
+    <div class="muted" style="font-size:12px;margin-bottom:8px">One person's override is a claim, not a fact. A second reviewer confirms it before it becomes a training label. Unconfirmed overrides never train anything.</div>
+    <div id="fb-queue" class="fb-queue" aria-live="polite"></div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Steps 6–8 · Retraining gate (🧪 Designed · Illustrative numbers)</div>
+    <div class="muted" style="font-size:12px;margin-bottom:8px">Pick a scenario and run the gate. The current model's AUC (0.9021) comes from the synthetic-data model. <strong>Challenger numbers are illustrative: no retraining was run.</strong></div>
+    <div class="fb-row">
+      <label for="fb-scn" class="fb-lbl">Scenario</label>
+      <select id="fb-scn" class="fb-in"></select>
+      <button type="button" class="fb-btn fb-btn-p" id="fb-run">Run the gate</button>
+    </div>
+    <div id="fb-gate" class="fb-gatebox" aria-live="polite"></div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">What learns when</div>
+    <div class="fb-led" id="fb-when" role="table" aria-label="What changes in real time and what changes on a schedule"></div>
+    <div style="font-size:13px;line-height:1.6;margin-top:10px"><strong>Why not train live?</strong> A few bad overrides could steer the model at once; the model would learn only from cases people looked at; scores for the same person would change day to day; and there would be no version to audit or roll back. Workforce signals move over weeks, so a weekly or monthly cycle loses little.</div>
+  </div>
+  <!-- FEEDBACK-PAGE:END -->
 </div>
 
 <div id="page-lv-architecture" style="display:none;flex:1;overflow-y:auto;min-height:0;padding:14px 2px 14px 2px;"><h1 class="ps-vh">AI Architecture</h1>
@@ -4815,6 +4873,7 @@ function lvNav(el, name) {
   if (name === 'mlops')        { renderPSI(); renderDrift(); }
   if (name === 'resolution')   { renderTrend(); renderBeforeAfter(); }
   if (name === 'agents' && window.agInit) { window.agInit(); }
+  if (name === 'feedback' && window.fbInit) { window.fbInit(); }
 }
 </script>
 <script>
@@ -5385,6 +5444,12 @@ function PSA_ENGINE(getEnv){
     '<p>ProSense AI is defined by what it <b>refuses</b>: naming the most burned-out person, showing one person\u2019s sleep or stress, showing the messages behind a score, ranking people for pay or layoffs, and diagnosing anyone.</p>'+
     '<p>It answers at <b>team level</b> instead, and only for groups of 5 or more. See the Refusal ledger on the Agents &amp; Wellbeing page.</p>',
     {tags:['Safeguard'],go:'agents',src:'Agents & Wellbeing page · Refusal ledger',follow:['Why not real medical data?','Tell me about the Privacy Guard']});
+  K('feedback-loop','Feedback loop and retraining (Feedback & Retraining)','feedback,feedback loop,human intervention,human in the loop,human-in-the-loop,override,overrides,retrain,retraining,real time training,real-time training,online learning,train in real time,champion challenger,challenger,model update,learn from corrections',
+    '<p>Yes, there is a <b>feedback loop</b>, but the model <b>does not train in real time</b>. A person accepts or overrides each AI alert and gives a reason. A second reviewer confirms each override, and only confirmed overrides become training labels.</p>'+
+    '<p>On a schedule (weekly or monthly, or when drift is high) a <b>challenger</b> model is trained and must pass a gate: enough labels, accuracy not lower, fairness gap small, drift under 0.20, clean privacy scan. If it fails, the current model stays. Every version is kept for one-click rollback.</p>'+
+    '<p><b>Why not live?</b> A few bad overrides could steer the model at once, it would learn only from cases people looked at, and there would be nothing to audit.</p>'+
+    '<p><b>Honest status:</b> designed. The Feedback &amp; Retraining page is a rule-based simulation with illustrative numbers. No model is retrained in this demo.</p>',
+    {tags:['Designed','Safeguard','Synthetic data'],go:'feedback',src:'Feedback & Retraining page',follow:['Tell me about the Privacy Guard','What will ProSense AI refuse to do?']});
   K('slideshow','Showcase (auto-run)','showcase,slide show,slideshow,slides,play slides,auto play,autoplay pages,full screen slides,present the dashboard,play the dashboard,cycle pages',
     '<p>Click the <b>⚙</b> in the top bar, then <b>▶ Showcase</b> under <b>Quick settings</b>. The dashboard goes full screen, hides the menu, and moves to the next page automatically. Pick the pace with the <b>Speed</b> box in the bar at the bottom (5, 10, 15, 20, 30 or 60 seconds per page; the default is 20).</p><ul><li><b>❚❚ Auto-run on / ▶ Auto-run off</b> or <b>Space</b> turns auto-run on or off</li><li><b>‹ ›</b> or the <b>Arrow keys</b> to move by hand</li><li><b>Esc</b> or <b>Stop Showcase</b> to finish</li></ul><p>Team Intelligence and the Situation page are skipped until the wellbeing consent is given, because they show individual scores. Open one of them once and confirm, and the show includes them for 24 hours.</p>',
     {tags:['Info'],src:'Top bar · ▶ Showcase',follow:['How do I go full screen?','What is Focus view?']});
@@ -5446,7 +5511,7 @@ function PSA_ENGINE(getEnv){
   K('tools','Dashboard tools: ⓘ, ⤢, ⛶','dashboard tools,double click,double-click,info icon,enlarge,tooltip,focus view,focus mode,shortcuts,keyboard,how to use dashboard,full screen,f key,hover,question mark,magnify,how do i use',
     '<ul><li><b>ⓘ</b> hover for a pop-up: what the chart shows, how to read it, and whether the data is trained, designed or simulated (58 of them)</li><li><b>⤢</b> opens any chart or tile scaled up to fill the screen, with the text and charts redrawn sharp (54 of them); tall widgets scroll inside the view; <b>Esc</b> closes it</li><li><b>Your name / avatar</b> in the top bar opens an account menu: <b>Switch user</b> (back to Google, test user or guest sign-in) and <b>Log out</b></li><li><b>Double-click</b> any chart or tile to enlarge it too; double-click its title, press <b>Esc</b> or click outside to close</li><li><b>⛶ Focus</b> hides the menu and header; button in the header or press <b>F</b>; <b>Esc</b> exits</li><li><b>/</b> opens this assistant</li></ul>',{tags:['Info'],src:'Deck slide 22'});
   K('versions','Versions and roll back','version,versions,version history,roll back,dashboard rollback,role back,previous version,older version,old version,go back to a version,restore version,which version,what version,changelog,release notes,what changed,difference between versions',
-    '<p>You are on <b>v2.26</b>, the latest. Every release of the dashboard is saved, and you can go back to one at any time:</p><ul><li><b>⚙ Settings › Versions &amp; roll back</b> lists <b>v1.5 to v2.25</b>. Each shows what it added and what it does not have yet</li><li><b>Open</b> shows an older version in this tab, for this browser only. A bar at the bottom brings you back to the latest</li><li><b>Roll back for everyone</b> (site owner): pick a version, copy the git command and run it; Pages updates in about a minute, and the same command with a newer version undoes it</li></ul><p>Releases: v2.26 new Agents &amp; Wellbeing page (designed agent chain with a Judge, opt-in wellbeing signals with a 5-person minimum, refusal ledger) · v2.25 the left-menu "Synthetic demo data" label downloads the training data CSV and the View Presentation link is removed; v2.24 the left-menu link now opens the Capstone Deck as a PowerPoint file (animations work); v2.23 the ⚙ opens Settings directly, with Quick settings (Full Screen, Focus, Customize, Showcase) on top; v2.22 one menu at a time, collapsible Settings sections, weekly values on the Team Intelligence trends, Risk Timeline proportions, Wellbeing badge at the bottom of the profile · v2.21 (Indigo only) chart labels on sparklines, commits, risk bars and SHAP, plus a sidebar overlap fix · v2.20 (Indigo only) hidden-until-hover scrollbars, floating dropdowns that flip at the screen edge, search in long lists · v2.19 radar-heart logo on every appearance, live motion on Indigo · v2.18 Versions list grouped into Version 2 and Version 1 · v2.17 live radar-heart logo · v2.16 live clickable data points on Slate and Indigo, arrange and resize widgets, translucent logo · v2.14 Slate Home redesign (status line, KPI tiles, next best actions), themed dropdown lists, a cleaner Safe Score gauge, a 22-slide presentation · v2.13 a real drift (PSI) check on the MLOps page, scenario figures labelled · v2.12 Slate appearance · v2.11 focused enlarge for wide cards · v2.10 bigger focused enlarge view, account menu (Switch user, Log out), new footer · v2.9 honest model figures: a data-leak fix, AUC 0.9479 becomes 0.9021 · v2.8 design polish: Inter font, steady text sizes, sharper charts, calmer globe · v2.7 full review: easier-to-read text, Home Team Pulse shows all six people · v2.6 Ask ProSense button moves to the header, cards no longer show empty space · v2.5 narrow-screen layout: the menu becomes a slide-over and pages stack on tablets and phones · v2.4 quality pass: keyboard and screen-reader access, text never below 10 px, reduced-motion support, small fixes · v2.3 fix: the ⚙ menu items respond to clicks, avatar and bell on the far right · v2.2 team name follows the signed-in user on every page, Email alerts row in Settings, Customise / Focus / Settings / Showcase under one ⚙ menu · v2.1 Home de-duplicated (no Team Health bubble, Safe Score card shows only the donut), Menu button on the left · v2.0 simulation drives the Home page, Team Intelligence and the heatmap, Customise per page, ☰ Menu button, Showcase (was Slides), check-in bubble · v1.17 designations optional (Settings switch, off by default), anonymous labels read Team member 1–6, 7 Pillars card can show one member (consent needed) · v1.16 Home clean-up, team label and greeting show the signed-in first name, slide speed and auto-run, Versions only under Settings · v1.15 slide show · v1.14 Versions button in the top bar (removed in v1.16) · v1.13 versions shortcut · v1.12 Privacy Guard · v1.11 guest password · v1.10 test user sign-in · v1.9 version history · v1.8 double-click to enlarge · v1.7 Settings panel · v1.6 this assistant · v1.5 name clean-up. v1.0–v1.4 are early builds kept in git only.</p>',
+    '<p>You are on <b>v2.27</b>, the latest. Every release of the dashboard is saved, and you can go back to one at any time:</p><ul><li><b>⚙ Settings › Versions &amp; roll back</b> lists <b>v1.5 to v2.26</b>. Each shows what it added and what it does not have yet</li><li><b>Open</b> shows an older version in this tab, for this browser only. A bar at the bottom brings you back to the latest</li><li><b>Roll back for everyone</b> (site owner): pick a version, copy the git command and run it; Pages updates in about a minute, and the same command with a newer version undoes it</li></ul><p>Releases: v2.27 new Feedback &amp; Retraining page (human accept/override with reasons, second-reviewer queue, champion/challenger retraining gate, what learns when) · v2.26 new Agents &amp; Wellbeing page (designed agent chain with a Judge, opt-in wellbeing signals with a 5-person minimum, refusal ledger) · v2.25 the left-menu "Synthetic demo data" label downloads the training data CSV and the View Presentation link is removed; v2.24 the left-menu link now opens the Capstone Deck as a PowerPoint file (animations work); v2.23 the ⚙ opens Settings directly, with Quick settings (Full Screen, Focus, Customize, Showcase) on top; v2.22 one menu at a time, collapsible Settings sections, weekly values on the Team Intelligence trends, Risk Timeline proportions, Wellbeing badge at the bottom of the profile · v2.21 (Indigo only) chart labels on sparklines, commits, risk bars and SHAP, plus a sidebar overlap fix · v2.20 (Indigo only) hidden-until-hover scrollbars, floating dropdowns that flip at the screen edge, search in long lists · v2.19 radar-heart logo on every appearance, live motion on Indigo · v2.18 Versions list grouped into Version 2 and Version 1 · v2.17 live radar-heart logo · v2.16 live clickable data points on Slate and Indigo, arrange and resize widgets, translucent logo · v2.14 Slate Home redesign (status line, KPI tiles, next best actions), themed dropdown lists, a cleaner Safe Score gauge, a 22-slide presentation · v2.13 a real drift (PSI) check on the MLOps page, scenario figures labelled · v2.12 Slate appearance · v2.11 focused enlarge for wide cards · v2.10 bigger focused enlarge view, account menu (Switch user, Log out), new footer · v2.9 honest model figures: a data-leak fix, AUC 0.9479 becomes 0.9021 · v2.8 design polish: Inter font, steady text sizes, sharper charts, calmer globe · v2.7 full review: easier-to-read text, Home Team Pulse shows all six people · v2.6 Ask ProSense button moves to the header, cards no longer show empty space · v2.5 narrow-screen layout: the menu becomes a slide-over and pages stack on tablets and phones · v2.4 quality pass: keyboard and screen-reader access, text never below 10 px, reduced-motion support, small fixes · v2.3 fix: the ⚙ menu items respond to clicks, avatar and bell on the far right · v2.2 team name follows the signed-in user on every page, Email alerts row in Settings, Customise / Focus / Settings / Showcase under one ⚙ menu · v2.1 Home de-duplicated (no Team Health bubble, Safe Score card shows only the donut), Menu button on the left · v2.0 simulation drives the Home page, Team Intelligence and the heatmap, Customise per page, ☰ Menu button, Showcase (was Slides), check-in bubble · v1.17 designations optional (Settings switch, off by default), anonymous labels read Team member 1–6, 7 Pillars card can show one member (consent needed) · v1.16 Home clean-up, team label and greeting show the signed-in first name, slide speed and auto-run, Versions only under Settings · v1.15 slide show · v1.14 Versions button in the top bar (removed in v1.16) · v1.13 versions shortcut · v1.12 Privacy Guard · v1.11 guest password · v1.10 test user sign-in · v1.9 version history · v1.8 double-click to enlarge · v1.7 Settings panel · v1.6 this assistant · v1.5 name clean-up. v1.0–v1.4 are early builds kept in git only.</p>',
     {tags:['Info'],src:'Admin settings › Versions & roll back · deck slide 24'});
   K('checkin','Who needs a check-in','who needs a check-in,who needs a check in,check-in this week,check in this week,who should i check in with,who to check in with,who needs attention,who is at risk,at risk this week',
     '<p>The <b>Home</b> page shows a banner such as <b>\u201cN of 6 people need a check-in\u201d</b>, and the <b>Team Pulse</b> card lists a burnout percentage for each of the six synthetic team members. Red marks who to talk to first.</p>'+
@@ -5638,7 +5703,7 @@ function PSA_ENGINE(getEnv){
   }
 
   /* ───────── routing ───────── */
-  var PAGES = {home:['home','overview page','pulse'],team:['team intelligence'],risk:['risk signals','risk page','risk tab'],ai:['ai productivity','ai and productivity','productivity'],reports:['reports','report page','heatmap'],situation:['priya s situation','situation','story page','simulation page','simulation team','simulation tab'],models:['4 models','models page','model page','models running','models tab'],mlops:['mlops','safety net'],resolution:['resolution','pilot page'],architecture:['architecture','ai architecture','vision page'],agents:['agents','agents and wellbeing','agent page','wellbeing page']};
+  var PAGES = {home:['home','overview page','pulse'],team:['team intelligence'],risk:['risk signals','risk page','risk tab'],ai:['ai productivity','ai and productivity','productivity'],reports:['reports','report page','heatmap'],situation:['priya s situation','situation','story page','simulation page','simulation team','simulation tab'],models:['4 models','models page','model page','models running','models tab'],mlops:['mlops','safety net'],resolution:['resolution','pilot page'],architecture:['architecture','ai architecture','vision page'],agents:['agents','agents and wellbeing','agent page','wellbeing page'],feedback:['feedback','feedback and retraining','feedback page','retraining page']};
   var PAGE_LABEL = {home:'Home',team:'Team Intelligence',risk:'Risk Signals',ai:'AI & Productivity',reports:'Reports',situation:'Situation',models:'4 Models Running',mlops:'MLOps Safety Net',resolution:'Resolution',architecture:'AI Architecture'};
   function pageFrom(n){ var f=null; Object.keys(PAGES).forEach(function(k){ PAGES[k].forEach(function(p){ if(!f && (' '+n+' ').indexOf(' '+p+' ')>-1) f=k; }); }); return f; }
   var ctx = {member:null,sub:null};
@@ -5738,9 +5803,9 @@ function PSA_ENGINE(getEnv){
   var fab = document.getElementById('ps-fab'), panel = document.getElementById('ps-panel'), msgs = document.getElementById('ps-msgs'),
       form = document.getElementById('ps-form'), inp = document.getElementById('ps-in');
   var TAGCLS = {'Trained':'g','Designed':'y','Simulated':'y','Synthetic data':'c','Safeguard':'p','Info':'c'};
-  var navKeys = {home:'Home',team:'Team Intelligence',risk:'Risk Signals',ai:'Productivity',reports:'Reports',situation:'Situation',models:'Models',mlops:'MLOps',resolution:'Resolution',architecture:'Architecture',agents:'Agents'};
+  var navKeys = {home:'Home',team:'Team Intelligence',risk:'Risk Signals',ai:'Productivity',reports:'Reports',situation:'Situation',models:'Models',mlops:'MLOps',resolution:'Resolution',architecture:'Architecture',agents:'Agents',feedback:'Feedback'};
 
-  var NAV_ORDER = ['home','team','risk','ai','reports','situation','models','mlops','resolution','architecture','agents'];
+  var NAV_ORDER = ['home','team','risk','ai','reports','situation','models','mlops','resolution','architecture','agents','feedback'];
   function goPage(key){
     var want = navKeys[key]; if(!want) return false;
     var items = [].slice.call(document.querySelectorAll('#sidebar .sb-nav .nav-item'));
@@ -6479,9 +6544,10 @@ html.ps-slate #home-pillars>div>span:first-child{width:140px!important}
   }
 
   /* ───────── versions & roll back ───────── */
-  var CUR = 'v2.26';
+  var CUR = 'v2.27';
   var PUB = 'https://deepkantmba-collab.github.io/prosense-dashboard/';
   var VERS = [
+    {v:'v2.27', d:'27 Dec 2026', t:'Feedback & Retraining page', add:['New left-menu page Feedback & Retraining (designed, synthetic): accept or override each AI alert with a reason, a second-reviewer queue so only confirmed overrides become labels, and an unusual-override guard','Retraining gate: a challenger model replaces the live one only if it has enough labels, equal or better accuracy, a small fairness gap, low drift and a clean privacy scan; the current model is kept for rollback','Explains why the model is not trained in real time, and what can change instantly (thresholds within limits, dismissed alerts, card order)','Ask ProSense AI answers questions about feedback, overrides and retraining','Honest status: rule-based simulation in the browser with illustrative numbers; no model is retrained']},
     {v:'v2.26', d:'20 Dec 2026', t:'Agents & Wellbeing page', add:['New left-menu page Agents & Wellbeing (designed, synthetic): a six-step agent chain from Slack and Jira text to a team-level insight, with a Judge agent that can block it and a privacy receipt of what was kept and dropped','Opt-in, self-reported wellbeing signals (sleep, stress, energy) shown only as a team average when 5 or more people opted in; switch people off to see the rule hide the numbers','Refusal ledger: what ProSense AI will not do (name the most burned-out person, show one person\'s numbers, rank people, diagnose) and why','Ask ProSense AI answers questions about agents, wellbeing data and refusals','Honest status: rule-based simulation in the browser; no AI service is called and no health data is collected']},
     {v:'v2.25', d:'13 Dec 2026', t:'Synthetic demo data download; View Presentation removed', add:['Left menu: "Synthetic demo data" is now a link that downloads the synthetic training data (5,000 rows, CSV, v2)','Left menu: the View Presentation link is removed; the Capstone Deck (PPT) link stays','Training data is now described as 5,000 rows × 29 columns (v2) everywhere: data banner, version timeline, help, deck, presentation and docs']},
     {v:'v2.24', d:'13 Dec 2026', t:'Capstone Deck opens as PowerPoint', add:['Left menu: the Capstone Deck link now opens the PowerPoint file (AIPL Capstone Final v5) so its animations work; it downloads and opens in PowerPoint, Keynote or Google Slides','The PDF copy of the deck is still on the site at deck/ProSense_AI_Capstone_Deck.pdf, without animations']},
@@ -8279,6 +8345,150 @@ html.ps-slate.ps-indigo .ps-dd-search input:focus{border-color:rgba(196,181,253,
     render(run(MSGS),MSGS);
   };
   window.__agRun=function(list){return run(list||MSGS);};
+})();
+</script>
+
+<style id="ps-feedback-css">
+/* FEEDBACK-PAGE css */
+#page-lv-feedback .fb-chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:6px 0 4px}
+#page-lv-feedback .fb-node{flex:1 1 120px;min-width:110px;padding:9px 10px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.4;display:flex;flex-direction:column;gap:3px;background:rgba(128,128,128,.06)}
+#page-lv-feedback .fb-node b{font-size:13px}
+#page-lv-feedback .fb-node span{opacity:.8}
+#page-lv-feedback .fb-gate{border-color:rgba(255,184,0,.6);background:rgba(255,184,0,.08)}
+#page-lv-feedback .fb-arr{align-self:center;opacity:.55;font-size:14px}
+#page-lv-feedback .fb-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+#page-lv-feedback .fb-lbl{font-size:12px;opacity:.8}
+#page-lv-feedback .fb-in{flex:1 1 220px;min-width:160px;max-width:100%;padding:7px 9px;border-radius:8px;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.08);color:inherit;font:inherit;font-size:12px}
+#page-lv-feedback .fb-btn{padding:7px 12px;border-radius:8px;border:1px solid rgba(128,128,128,.4);background:rgba(128,128,128,.1);color:inherit;font:inherit;font-size:12px;cursor:pointer}
+#page-lv-feedback .fb-btn:hover{background:rgba(128,128,128,.2)}
+#page-lv-feedback .fb-btn-p{border-color:rgba(0,212,255,.6);background:rgba(0,212,255,.12)}
+#page-lv-feedback .fb-btn[aria-pressed=true]{border-color:var(--teal,#00d4ff);background:rgba(0,212,255,.2);font-weight:700}
+#page-lv-feedback .fb-btn:focus-visible,#page-lv-feedback .fb-in:focus-visible,#page-lv-feedback .fb-chk:focus-visible{outline:2px solid var(--teal,#00d4ff);outline-offset:2px}
+#page-lv-feedback .fb-al{display:grid;grid-template-columns:minmax(200px,2fr) 90px auto minmax(150px,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(128,128,128,.18);font-size:12px;line-height:1.5}
+#page-lv-feedback .fb-al:first-child{border-top:0}
+#page-lv-feedback .fb-btns{display:flex;gap:6px}
+#page-lv-feedback .fb-stats,#page-lv-feedback .fb-gatebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+#page-lv-feedback .fb-box{border:1px solid rgba(128,128,128,.28);border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.55}
+#page-lv-feedback .fb-box h4{margin:0 0 4px;font-size:12px;font-weight:700}
+#page-lv-feedback .fb-big{font-size:20px;font-weight:700}
+#page-lv-feedback .fb-wide{grid-column:1/-1}
+#page-lv-feedback .fb-ok{color:var(--green,#2ed573);font-weight:700}
+#page-lv-feedback .fb-no{color:var(--red,#ff4757);font-weight:700}
+#page-lv-feedback .fb-warn{color:var(--yellow,#ffb800);font-weight:700}
+#page-lv-feedback .fb-q{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-top:1px solid rgba(128,128,128,.18);font-size:12px;line-height:1.5}
+#page-lv-feedback .fb-q:first-child{border-top:0}
+#page-lv-feedback .fb-chk{accent-color:var(--teal,#00d4ff);margin-top:2px}
+#page-lv-feedback .fb-led-r{display:grid;grid-template-columns:minmax(160px,1.2fr) 110px minmax(180px,2fr);gap:10px;padding:8px 0;border-top:1px solid rgba(128,128,128,.18);font-size:12px;line-height:1.5}
+#page-lv-feedback .fb-led-h{font-weight:700;opacity:.75;border-top:0}
+@media (max-width:820px){#page-lv-feedback .fb-arr{display:none}#page-lv-feedback .fb-led-r,#page-lv-feedback .fb-al{grid-template-columns:1fr}#page-lv-feedback .fb-led-h{display:none}}
+</style>
+<script id="ps-feedback-js">
+/* FEEDBACK-PAGE js: rule-based simulation of the designed feedback loop. No network, no storage, no model training. */
+(function(){
+  'use strict';
+  var ALERTS=[
+    {t:'Team A: workload signals High for 3 weeks',b:'High'},
+    {t:'Team B: blockers rising, Medium',b:'Medium'},
+    {t:'Team C: after-hours work High after a release',b:'High'},
+    {t:'Team D: collaboration dip, Medium',b:'Medium'},
+    {t:'Team E: stand-up contributions down, Low',b:'Low'},
+    {t:'Team F: PR review delays High',b:'High'}
+  ];
+  var REASONS=['False alarm','Missed context','Already handled','Policy exception'];
+  var dec=ALERTS.map(function(){return {d:null,r:REASONS[0],ok:false};});
+  var MINL=30;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function $(id){return document.getElementById(id);}
+
+  function buildAlerts(){
+    var h='';
+    ALERTS.forEach(function(a,i){
+      var d=dec[i];
+      h+='<div class="fb-al"><div>'+esc(a.t)+'</div><div>AI band: <strong>'+a.b+'</strong></div>'+
+        '<div class="fb-btns" role="group" aria-label="Decision for alert '+(i+1)+'">'+
+        '<button type="button" class="fb-btn" data-i="'+i+'" data-d="accept" aria-pressed="'+(d.d==='accept')+'">Accept</button>'+
+        '<button type="button" class="fb-btn" data-i="'+i+'" data-d="override" aria-pressed="'+(d.d==='override')+'">Override</button></div>'+
+        '<div><label class="fb-lbl" for="fb-r'+i+'">Reason</label> <select class="fb-in" id="fb-r'+i+'" data-i="'+i+'"'+(d.d==='override'?'':' disabled')+'>'+
+        REASONS.map(function(r){return '<option'+(d.r===r?' selected':'')+'>'+r+'</option>';}).join('')+'</select></div></div>';
+    });
+    $('fb-alerts').innerHTML=h;
+    [].forEach.call($('fb-alerts').querySelectorAll('button'),function(b){ b.addEventListener('click',function(){
+      var i=+b.getAttribute('data-i'); dec[i].d=b.getAttribute('data-d'); if(dec[i].d!=='override') dec[i].ok=false;
+      var f=document.activeElement&&document.activeElement.getAttribute('data-i')===String(i)?b.getAttribute('data-d'):null;
+      refresh(); if(f){var nb=$('fb-alerts').querySelector('button[data-i="'+i+'"][data-d="'+f+'"]'); if(nb) nb.focus();}
+    });});
+    [].forEach.call($('fb-alerts').querySelectorAll('select'),function(s){ s.addEventListener('change',function(){ dec[+s.getAttribute('data-i')].r=s.value; renderStats(); renderQueue(); }); });
+  }
+  function counts(){
+    var n=0,o=0,c=0,by={};
+    dec.forEach(function(d){ if(d.d){n++; if(d.d==='override'){o++; by[d.r]=(by[d.r]||0)+1; if(d.ok)c++;}} });
+    return {n:n,o:o,c:c,by:by};
+  }
+  function renderStats(){
+    var k=counts(), rate=k.n?Math.round(k.o/k.n*100):0, top='none yet', m=0;
+    Object.keys(k.by).forEach(function(r){ if(k.by[r]>m){m=k.by[r];top=r+' ('+m+')';} });
+    var flag=(k.n>=4&&rate>50)?'<div class="fb-box fb-wide"><span class="fb-warn">Unusual pattern.</span> More than half of decisions are overrides. The guard sends this batch for audit before any of it can be used as training data.</div>':'';
+    $('fb-stats').innerHTML=
+      '<div class="fb-box"><h4>Decisions made</h4><div class="fb-big">'+k.n+' / '+ALERTS.length+'</div></div>'+
+      '<div class="fb-box"><h4>Override rate</h4><div class="fb-big">'+rate+'%</div><div style="opacity:.8">A rising rate is an early warning of drift.</div></div>'+
+      '<div class="fb-box"><h4>Top override reason</h4><div class="fb-big" style="font-size:15px">'+esc(top)+'</div></div>'+flag;
+  }
+  function renderQueue(){
+    var h='', any=false;
+    dec.forEach(function(d,i){ if(d.d==='override'){ any=true;
+      h+='<label class="fb-q"><input type="checkbox" class="fb-chk" data-i="'+i+'"'+(d.ok?' checked':'')+'><span><strong>Override: '+esc(d.r)+'</strong> on “'+esc(ALERTS[i].t)+'”. <span style="opacity:.8">Second reviewer confirms this label.</span></span></label>'; } });
+    var k=counts();
+    if(!any) h='<div style="font-size:12px;opacity:.8">No overrides yet. Accepted alerts carry weaker evidence (people often accept by default), so only confirmed overrides are weighted as labels.</div>';
+    h+='<div style="margin-top:8px;font-size:12px"><span class="fb-ok">Confirmed labels:</span> '+k.c+' of '+k.o+' overrides. A real batch needs at least '+MINL+' confirmed labels before a challenger is trained.</div>';
+    $('fb-queue').innerHTML=h;
+    [].forEach.call($('fb-queue').querySelectorAll('.fb-chk'),function(c){ c.addEventListener('change',function(){ dec[+c.getAttribute('data-i')].ok=c.checked; renderQueue(); }); });
+  }
+  function refresh(){ buildAlerts(); renderStats(); renderQueue(); }
+
+  var CH=0.9021;
+  var SCN=[
+    {n:'Clean, reviewed feedback',labels:120,auc:0.9068,gap:0.03,psi:0.08,priv:true},
+    {n:'Too few confirmed labels',labels:12,auc:0.9040,gap:0.03,psi:0.08,priv:true},
+    {n:'Feedback from one reviewer only (bias)',labels:90,auc:0.8890,gap:0.11,psi:0.08,priv:true},
+    {n:'Data drift: inputs have shifted',labels:120,auc:0.9050,gap:0.04,psi:0.27,priv:true},
+    {n:'A feedback note contained a name',labels:120,auc:0.9068,gap:0.03,psi:0.08,priv:false}
+  ];
+  function runGate(){
+    var s=SCN[+$('fb-scn').value];
+    var g=[
+      {n:'At least '+MINL+' confirmed labels (found '+s.labels+')',ok:s.labels>=MINL},
+      {n:'Challenger AUC '+s.auc.toFixed(4)+' is not below current '+CH.toFixed(4),ok:s.auc>=CH},
+      {n:'Fairness gap between groups '+s.gap.toFixed(2)+' is at most 0.05',ok:s.gap<=0.05},
+      {n:'Input drift (PSI) '+s.psi.toFixed(2)+' is under 0.20',ok:s.psi<0.2},
+      {n:'Privacy scan of training data is clean',ok:s.priv}
+    ];
+    var pass=g.every(function(x){return x.ok;});
+    $('fb-gate').innerHTML=
+      '<div class="fb-box fb-wide"><h4>Gate checks (illustrative)</h4>'+g.map(function(x){return '<div>'+(x.ok?'<span class="fb-ok">✓ pass</span>':'<span class="fb-no">✗ fail</span>')+' · '+esc(x.n)+'</div>';}).join('')+'</div>'+
+      '<div class="fb-box fb-wide"><h4>Verdict</h4>'+(pass
+        ?'<span class="fb-ok">PROMOTE the challenger</span> as the next version. The current model stays saved for one-click rollback.'
+        :'<span class="fb-no">KEEP the current model.</span> The challenger is discarded or sent back for more data. Nothing live changed.')+'</div>';
+  }
+  var WHEN=[
+    ['Model weights (what the model has learned)','Scheduled','Retrained weekly or monthly, or when drift crosses a threshold, then gated.'],
+    ['Alert thresholds','Within bounds','Can be adjusted live inside limits set by the admin. Logged.'],
+    ['A dismissed alert','Immediate','Suppressed for that team so it does not nag. The model is unchanged.'],
+    ['Ranking and display','Immediate','Personalised order of cards. Weights are untouched.'],
+    ['Rollback','Immediate','Any earlier version can be restored in one click (see Versions).']
+  ];
+  function buildWhen(){
+    var h='<div class="fb-led-r fb-led-h" role="row"><div role="columnheader">What</div><div role="columnheader">When</div><div role="columnheader">How</div></div>';
+    WHEN.forEach(function(r){ var c=r[1]==='Scheduled'?'fb-warn':'fb-ok'; h+='<div class="fb-led-r" role="row"><div role="cell">'+esc(r[0])+'</div><div role="cell" class="'+c+'">'+esc(r[1])+'</div><div role="cell">'+esc(r[2])+'</div></div>'; });
+    $('fb-when').innerHTML=h;
+  }
+  var ready=false;
+  window.fbInit=function(){
+    if(ready) return; ready=true;
+    $('fb-scn').innerHTML=SCN.map(function(s,i){return '<option value="'+i+'">'+esc(s.n)+'</option>';}).join('');
+    $('fb-run').addEventListener('click',runGate);
+    buildWhen(); refresh(); runGate();
+  };
+  window.__fbState=function(){return {dec:dec,counts:counts()};};
 })();
 </script>
 <!-- PS-ADMIN:END -->

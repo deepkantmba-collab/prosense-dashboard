@@ -49,6 +49,7 @@ Every change to the public dashboard is a git commit, and each release has a tag
 | v2.24 | 2026-12-13 | Left-menu Capstone Deck link opens the PowerPoint file (AIPL Capstone Final v5, animations work); the PDF copy stays on the site |
 | v2.25 | 2026-12-13 | Left menu: Synthetic demo data downloads the 5,000-row synthetic training data (CSV); View Presentation link removed; training data described as 5,000 x 29 (v2) in page, deck, presentation and docs |
 | v2.26 | 2026-12-20 | New left-menu page Agents & Wellbeing (designed, synthetic): six-step agent chain with a Judge agent and privacy receipt, opt-in wellbeing signals shown only for groups of 5+, refusal ledger; Ask ProSense AI answers on agents, wellbeing data, refusals and 'Who needs a check-in this week?' (no longer returns the v2.0 changelog) |
+| v2.27 | 2026-12-27 | New left-menu page Feedback & Retraining (designed, synthetic): accept or override AI alerts with a reason, second-reviewer queue, unusual-override guard, and a champion/challenger retraining gate; explains why the model is not trained in real time. Ask ProSense AI answers feedback and retraining questions |
 
 ## Rolling back
 
